@@ -206,6 +206,17 @@ details.adv[open]>summary::after{content:"Ocultar"}
 .fl .nn.s{background:var(--soft);color:var(--mute)}
 .fl button{border:0;background:none;color:var(--blue);cursor:pointer;font-weight:700;padding:6px 0;min-height:36px}
 .fl>div{flex:1}.fl .nn.ok{background:var(--okbg);color:var(--ok)}
+.rq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--paper)}
+.rqh{display:flex;gap:12px;align-items:flex-start}
+.rq .nn{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:var(--badbg);color:var(--bad)}
+.rq .nn.s{background:var(--soft);color:var(--mute)}.rq .nn.ok{background:var(--okbg);color:var(--ok)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags .tag{margin-left:0}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--bad)}.tag.s{color:var(--mute)}
+.rqb{margin-top:10px}.rqb>summary{cursor:pointer;color:var(--blue);font-weight:700;min-height:40px;display:flex;align-items:center}
+.rqb[open]>summary{margin-bottom:6px}
+.alt.ro{cursor:default;align-items:center}.alt .yo{margin-left:auto;font-size:12.5px;font-weight:700;white-space:nowrap;padding-left:8px}
+.alt.ok .yo{color:var(--ok)}.alt.no .yo{color:var(--bad)}
+.rq .vs{border:0;background:none;color:var(--blue);cursor:pointer;font-weight:700;padding:6px 0;min-height:40px}
 .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:4px;border:1px solid currentColor}.tag.d{color:var(--warn)}.tag.m{color:var(--blue)}
 .selp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--soft)}
 .save{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.save{grid-template-columns:minmax(0,1fr)}}
@@ -238,7 +249,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <header><div class="top">
  <div class="brand"><span class="lg"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="7" cy="8" r="3.2" fill="#1A3D7C"/><circle cx="17" cy="8" r="3.2" fill="none" stroke="#1A3D7C" stroke-width="1.8"/><circle cx="7" cy="17" r="3.2" fill="none" stroke="#1A3D7C" stroke-width="1.8"/><circle cx="17" cy="17" r="3.2" fill="#1B5E20"/></svg></span><span class="tx">Banco Médico</span></div>
  <nav><a href="#configurar" data-v="configurar"><svg class="i"><use href="#i-cfg"/></svg>Configurar</a><a href="#practicar" data-v="practicar"><svg class="i"><use href="#i-play"/></svg>Practicar</a><a href="#resultados" data-v="resultados"><svg class="i"><use href="#i-res"/></svg>Resultados</a></nav>
- <div class="tools"><button type="button" id="z-m" aria-label="Letra más pequeña">A−</button><button type="button" id="z-p" aria-label="Letra más grande">A+</button><button type="button" id="th" aria-label="Cambiar tema"><svg class="i"><use href="#i-auto"/></svg></button></div>
+ <div class="tools"><button type="button" id="z-m" aria-label="Letra más pequeña">A−</button><button type="button" id="z-p" aria-label="Letra más grande">A+</button><button type="button" id="th" aria-label="Cambiar tema"><svg class="i"><use href="#i-sun"/></svg></button></div>
 </div></header>
 <main>
 <p id="cargando" class="mute">Cargando el sílabo…</p>
@@ -791,10 +802,24 @@ function selUI(el,st,onch){const g=grupos(),w=$(el);
   if(r==='pre'){st.pre=v;if(PRESETS[v])st.cats=[...PRESETS[v]]}else if(r==='cat')st.cats=st.cats.includes(v)?st.cats.filter(x=>x!==v):[...st.cats,v];else if(r==='area')st.areas=st.areas.includes(v)?st.areas.filter(x=>x!==v):[...st.areas,v];else return;
   draw();onch()};
  draw()}
+function cuerpoHTML(p,k){const imgN=B.P.slice(0,k+1).filter(x=>x.imagen).length;let h='';
+ if(p.imagen)h+=`<div class="img"><span class="ph"><svg class="i"><use href="#i-img"/></svg></span><div><b>Imagen ${imgN}</b>${fmtTxt(p.imagen)}</div></div>`;
+ if(p.enun)h+=`<p class="stem">${fmtTxt(p.enun)}</p>`;
+ h+=p.rom.map(r=>`<p class="rom">${fmtTxt(r)}</p>`).join('');
+ if(p.c2.length)h+=`<div class="cols"><div>${p.c1.map(x=>`<p>${fmtTxt(x)}</p>`).join('')}</div><div>${p.c2.map(x=>`<p>${fmtTxt(x)}</p>`).join('')}</div></div>`;
+ else if(p.c1.length)h+=`<div class="pasos">${p.c1.map(x=>`<p>${fmtTxt(x)}</p>`).join('')}</div>`;
+ return h+`<p class="preg">${fmtTxt(p.preg)}</p>`}
 function lista(){const ks=selKs(SEL1);
  $('#r-again').disabled=!ks.length;$('#r-again').lastChild.textContent=`Resolver de nuevo (${ks.length})`;
  $('#r-fl').innerHTML=ks.length?ks.map(k=>{const P=B.P[k],t=temaDe(P),r=R.resp[k],ok=r===P.clave;
-  return`<div class="fl"><span class="nn ${ok?'ok':r?'':'s'}">${R.orden.indexOf(k)+1}</span><div><b>${esc(t?t[3]:P.codigo)}</b>${S[P.codigo]?' › '+esc(S[P.codigo]):''} <span class="cod">${esc(P.codigo)}</span>${R.conf[k]==='D'&&r?'<span class="tag d">dudosa</span>':''}${R.marca[k]?'<span class="tag m">marcada</span>':''}<br><span class="mute">${r?(ok?`Correcta (${esc(r)})`:`Marcaste ${esc(r)}, la respuesta era ${esc(P.clave)}`):`Sin responder, la respuesta era ${esc(P.clave)}`} · ${esc(P.nivel)} · ${fmtL(R.tiempo[k]||0)}</span><br><button type="button" data-k="${k}" aria-expanded="false">Ver solución</button><div class="hide" data-s="${k}"></div></div></div>`}).join(''):'<p class="hint">No hay preguntas en esta selección.</p>'}
+  const est=r?(ok?'<span class="tag ok">Correcta</span>':'<span class="tag no">Incorrecta</span>'):'<span class="tag s">Sin responder</span>';
+  const seg=r?(R.conf[k]==='D'?'<span class="tag d">Dudosa</span>':'<span class="tag s">Segura</span>'):'';
+  const mar=R.marca[k]?'<span class="tag m">Marcada</span>':'<span class="tag s">No marcada</span>';
+  const alts=Object.entries(P.alt).map(([L,a])=>{const c=L===P.clave?'ok':L===r?'no':'';const yo=L===r?(ok?'Tu respuesta · correcta':'Tu respuesta'):(L===P.clave?'Correcta':'');
+   return`<div class="alt ro ${c}"><span class="l">${L}</span><span>${fmtTxt(a)}</span>${yo?`<span class="yo">${yo}</span>`:''}</div>`}).join('');
+  return`<div class="rq"><div class="rqh"><span class="nn ${ok?'ok':r?'':'s'}">${R.orden.indexOf(k)+1}</span><div style="flex:1"><b>${esc(t?t[3]:P.codigo)}</b>${S[P.codigo]?' › '+esc(S[P.codigo]):''} <span class="cod">${esc(P.codigo)}</span><br><span class="mute">${esc(P.tipo)} · ${esc(P.nivel)} · ${esc(P.modalidad)} · ${fmtL(R.tiempo[k]||0)}</span><div class="tags">${est}${seg}${mar}</div></div></div>
+   <details class="rqb" open><summary>Pregunta y alternativas</summary>${cuerpoHTML(P,k)}<div class="alts">${alts}</div></details>
+   <button type="button" class="vs" data-k="${k}" aria-expanded="false">Ver solución</button><div class="hide" data-s="${k}"></div></div>`}).join(''):'<p class="hint">No hay preguntas en esta selección.</p>'}
 const mbNom=()=>`${SEL2.pre==='Personalizada'?'Selección':SEL2.pre==='Todo el banco'?'Copia':SEL2.pre} · ${B.cab.titulo}`;
 $('#r-mbn').oninput=()=>{SEL2.ed=true};
 function serial(p,n){const L=[`## ${n}`,`@ ${p.codigo} | ${p.tipo} | ${p.nivel} | ${p.modalidad}`];if(p.imagen)L.push('Imagen: '+p.imagen);if(p.enun)L.push(p.enun);p.rom.forEach(r=>L.push(r));p.c1.forEach(r=>L.push(r));p.c2.forEach(r=>L.push(r));L.push(p.preg);
@@ -834,16 +859,17 @@ const rNom=()=>($('#r-rn').value.trim()||`Resultados ${B.cab.titulo} ${R.fecha}`
 $('#r-dl').onclick=()=>descargar(rNom().replace(/[^\p{L}\p{N} _.-]/gu,'').trim().replace(/\s+/g,'_')+'.txt',txtRes(),$('#r-m'));
 $('#r-rep').onclick=()=>{const ex=EXS.includes(B.cab.examen)?B.cab.examen:C.ex,c=calc();C=Object.assign(cfgDefault(ex),{modo:'Repaso de errores',prod:'Banco temático',n:Math.max(10,Math.min(50,(c.mal.length+c.sr.length)*2)),nom:`Repaso de errores ${ex} · ${B.cab.titulo}`,nomAuto:false,fall:$('#r-fall').textContent});buildCfg();location.hash='#configurar'};
 $('#r-rev').onclick=()=>{R.revision=true;R.idx=0;save();location.hash='#practicar'};
-$('#r-fl').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=+b.dataset.k,box=document.querySelector(`[data-s="${k}"]`),open=b.getAttribute('aria-expanded')==='true';
+$('#r-fl').onclick=e=>{const b=e.target.closest('button.vs');if(!b)return;const k=+b.dataset.k,box=document.querySelector(`[data-s="${k}"]`),open=b.getAttribute('aria-expanded')==='true';
  if(!open&&!box.innerHTML)box.innerHTML=solHTML(B.P[k],R.resp[k]);box.classList.toggle('hide',open);b.setAttribute('aria-expanded',String(!open));b.textContent=open?'Ver solución':'Ocultar solución'};
 $('#r-clear').onclick=async()=>{if(await ask('¿Borrar este banco y sus respuestas? Si no descargaste los resultados, se pierden.')){LS.del('bm-run');B=null;R=null;location.hash='#practicar'}};
 
 /* ---------- letra y tema ---------- */
 const ZS=[0.9,1,1.1,1.2,1.35];let zi=LS.get('bm-z')??1;const zap=()=>{document.documentElement.style.setProperty('--z',ZS[zi]);LS.set('bm-z',zi)};zap();
 $('#z-m').onclick=()=>{zi=Math.max(0,zi-1);zap()};$('#z-p').onclick=()=>{zi=Math.min(ZS.length-1,zi+1);zap()};
-const TH=[['sistema','i-auto'],['claro','i-sun'],['oscuro','i-moon']];let ti=LS.get('bm-th')??0;
-const tap=()=>{const r=document.documentElement;if(ti===0)r.removeAttribute('data-theme');else r.setAttribute('data-theme',ti===1?'light':'dark');$('#th').innerHTML=`<svg class="i"><use href="#${TH[ti][1]}"/></svg><span>${TH[ti][0][0].toUpperCase()+TH[ti][0].slice(1)}</span>`;$('#th').setAttribute('aria-label','Tema: '+TH[ti][0]);LS.set('bm-th',ti)};tap();
-$('#th').onclick=()=>{ti=(ti+1)%3;tap()};
+const TH=[['Claro','i-sun','light'],['Oscuro','i-moon','dark']];
+let ti=LS.get('bm-th2');if(ti!==0&&ti!==1){const o=LS.get('bm-th');ti=o===1?0:o===2?1:(matchMedia('(prefers-color-scheme: dark)').matches?1:0)}
+const tap=()=>{document.documentElement.setAttribute('data-theme',TH[ti][2]);$('#th').innerHTML=`<svg class="i"><use href="#${TH[ti][1]}"/></svg><span>${TH[ti][0]}</span>`;$('#th').setAttribute('aria-label','Modo '+TH[ti][0].toLowerCase()+'. Tocar para cambiar a modo '+TH[1-ti][0].toLowerCase());LS.set('bm-th2',ti)};tap();
+$('#th').onclick=()=>{ti=1-ti;tap()};
 
 /* ======================= INICIO ======================= */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
