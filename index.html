@@ -50,6 +50,7 @@ h3{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
 label.f,.lab{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:700}
 input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}
 textarea{min-height:84px;resize:vertical}
+#c-q{min-height:44px;resize:none;overflow:auto;line-height:1.5}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent);outline-offset:2px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button,.chip{min-height:40px;padding:7px 14px;border:1px solid var(--line);background:var(--soft);border-radius:999px;cursor:pointer;font-size:15px}
@@ -392,7 +393,7 @@ dialog{border-radius:20px;box-shadow:var(--sh2)}dialog::backdrop{backdrop-filter
     <div id="w-areas"><div class="labrow"><span class="lab" id="l-areas">Áreas</span><button type="button" class="lnk" id="c-areas-all"></button></div><div class="seg" id="c-areas"></div></div>
     <div id="w-esps"><div class="labrow"><span class="lab" id="l-esps">Especialidades</span><button type="button" class="lnk" id="c-esps-all"></button></div><div class="seg" id="c-esps"></div></div>
     <div id="w-temas"><label class="lab" for="c-q" id="l-temas">Temas y subtemas</label>
-     <input type="text" id="c-q" placeholder="2.1.3.8 Reperfusión; flutter; preeclampsia" autocomplete="off"><p class="lim">Por código, nombre o ambos. Varias búsquedas a la vez, separadas por punto y coma.</p>
+     <textarea id="c-q" rows="1" placeholder="2.1.3.8 Reperfusión: fibrinólisis y angioplastia primaria" autocomplete="off" spellcheck="false"></textarea><p class="lim">Por código, nombre o ambos. Para buscar varios, uno por línea (Enter) o separados por punto y coma; admite pegar una lista.</p>
      <div class="res hide" id="c-res"></div><div class="sel" id="c-sel"></div></div>
     <div id="w-fall"><label class="lab" for="c-fall">Subtemas fallados</label><p class="hint" style="margin-top:-2px">Línea «Subtemas fallados» del archivo de resultados.</p><textarea id="c-fall" placeholder="Subtemas fallados: 2.4.6.1, 5.2.9.5…"></textarea><div class="sum" id="c-fall-s"></div></div>
     <div id="w-evit"><label class="lab" for="c-evit">Subtemas a evitar <span class="mute">(opcional)</span></label><p class="hint" style="margin-top:-2px">Línea «Subtemas evaluados» de bancos anteriores, para no repetir conceptos.</p><textarea id="c-evit" placeholder="Subtemas evaluados: 2.1.5.5, 2.2.15.5…"></textarea><div class="sum" id="c-evit-s"></div></div>
@@ -695,22 +696,23 @@ function renderSel(){const g=[['Temas',C.sel.filter(c=>T[c])],['Subtemas',C.sel.
 let RES=[];
 function itemDe(c){const ai=EXI[C.ex];if(T[c]){const t=T[c];return{c,n:t[3],r:`${t[1]} › ${t[2]}`,p:t[6][ai],k:'Tema'}}
  if(S[c]){const t=T[c.split('.').slice(0,3).join('.')];return{c,n:S[c],r:t?`${t[2]} › ${t[3]}`:'',p:t?t[6][ai]:'B',k:'Subtema'}}return null}
-function buscar(raw){const qs=String(raw).split(/[;\n]+/).map(x=>norm(x.trim())).filter(x=>x.length>=2);RES=[];
+function buscar(raw){const qs=String(raw).split(/[;\r\n]+/).map(x=>norm(x.replace(/^[\s\-•*·\t]+/,'').trim())).filter(x=>x.length>=2);RES=[];
  if(!qs.length){$('#c-res').classList.add('hide');return}
- const seen=new Set(),add=c=>{if(!seen.has(c)&&RES.length<80){const o=itemDe(c);if(o){seen.add(c);RES.push(o)}}};
+ const seen=new Set(),add=c=>{if(!seen.has(c)&&RES.length<300){const o=itemDe(c);if(o){seen.add(c);RES.push(o)}}};
  const todos=[...SIL.temas.map(t=>[t[0],t[3]]),...SIL.subtemas.map(x=>[x[0],x[1]])].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}));
- for(const q of qs){const toks=q.split(/\s+/).filter(Boolean),num=toks.filter(w=>/^\d+(\.\d+)*\.?$/.test(w)).map(w=>w.replace(/\.$/,'')),txt=toks.filter(w=>!/^\d+(\.\d+)*\.?$/.test(w));let n=0;
+ for(const q of qs){const c0=(q.match(/^\d+(\.\d+)+/)||[])[0];if(c0&&(T[c0]||S[c0])){add(c0);continue}const toks=q.split(/\s+/).filter(Boolean),num=toks.filter(w=>/^\d+(\.\d+)*\.?$/.test(w)).map(w=>w.replace(/\.$/,'')),txt=toks.filter(w=>!/^\d+(\.\d+)*\.?$/.test(w));let n=0;
   for(const [c,nm] of todos){if(n>=30)break;if(num.every(w=>c===w||c.startsWith(w+'.'))&&(num.length||txt.length)){const h=norm(nm);if(txt.every(w=>h.includes(w))){add(c);n++}}}}
  pintaRes()}
 function pintaRes(){const r=$('#c-res');if(!RES.length&&!$('#c-q').value.trim()){r.classList.add('hide');return}
  const pend=RES.filter(o=>!C.sel.includes(o.c)).length;
  r.innerHTML=RES.length?`<div class="rh"><span class="mute">${RES.length} resultado${RES.length>1?'s':''}</span><span><button type="button" class="lnk" data-a="all">${pend?'Agregar todos':'Quitar todos'}</button> · <button type="button" class="lnk" data-a="x">Cerrar</button></span></div>`+RES.map(o=>{const on=C.sel.includes(o.c);return`<div data-c="${esc(o.c)}" class="${on?'on':''}" role="checkbox" aria-checked="${on}"><span class="ck">${on?'✓':''}</span><span style="flex:1"><b class="cod">${esc(o.c)}</b> ${esc(o.n)}<br><span class="mute">${o.k} · ${esc(o.r)}</span></span><span class="pr ${o.p}">${{A:'Alta',M:'Media',B:'Baja'}[o.p]}</span></div>`}).join(''):'<div class="mute">Sin resultados</div>';
  r.classList.remove('hide')}
-$('#c-q').oninput=e=>buscar(e.target.value);
+const qAuto=()=>{const q=$('#c-q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight+2,260)+'px'};
+$('#c-q').oninput=e=>{qAuto();buscar(e.target.value)};
 document.addEventListener('click',e=>{if(!e.target.closest('#w-temas'))$('#c-res').classList.add('hide')});
 $('#c-q').onfocus=()=>{if(RES.length)pintaRes()};
 $('#c-res').onclick=e=>{const a=e.target.closest('button[data-a]');
- if(a){if(a.dataset.a==='x'){$('#c-q').value='';RES=[];$('#c-res').classList.add('hide');return}
+ if(a){if(a.dataset.a==='x'){$('#c-q').value='';qAuto();RES=[];$('#c-res').classList.add('hide');return}
   const pend=RES.filter(o=>!C.sel.includes(o.c));if(pend.length)C.sel.push(...pend.map(o=>o.c));else{const rc=RES.map(o=>o.c);C.sel=C.sel.filter(c=>!rc.includes(c))}}
  else{const d=e.target.closest('[data-c]');if(!d)return;const c=d.dataset.c;C.sel=C.sel.includes(c)?C.sel.filter(x=>x!==c):[...C.sel,c]}
  renderSel();pintaRes();autoNom();out()};
