@@ -20,11 +20,12 @@
    COLOUR and TYPE: azul del solucionario #1A3D7C dominante, verde correcto, rojo incorrecto, un color por área; Atkinson Hyperlegible.
    LAYOUT: pasos a la izquierda y resumen fijo a la derecha; pregunta + hoja; resultados en pestañas. */
 :root{color-scheme:light dark;
---bg:light-dark(#eef2f8,#0c1220);--paper:light-dark(#ffffff,#151e30);--soft:light-dark(#f5f7fb,#1b2539);--ink:light-dark(#121a2a,#e9eef7);--mute:light-dark(#5a6579,#9aa7bc);
---line:light-dark(#dbe1ea,#283550);--blue:light-dark(#1A3D7C,#8fb2ff);--blue2:light-dark(#e6edfa,#1c2c4c);--navy:light-dark(#0f2a5c,#0a1733);--on:light-dark(#fff,#0c1220);
---ok:light-dark(#1B5E20,#7fd38a);--okbg:light-dark(#e4f2e5,#14301f);--bad:light-dark(#A31515,#ff8f8f);--badbg:light-dark(#fbe8e8,#3a1a1f);--warn:light-dark(#9a6200,#f3c66b);
+--bg:light-dark(#eef2f8,#000000);--paper:light-dark(#ffffff,#0b0b0b);--soft:light-dark(#f5f7fb,#141414);--ink:light-dark(#121a2a,#ececec);--mute:light-dark(#5a6579,#9a9a9a);
+--line:light-dark(#dbe1ea,#262626);--blue:light-dark(#1A3D7C,#8fb2ff);--blue2:light-dark(#e6edfa,#0f1d36);--navy:light-dark(#0f2a5c,#000000);--on:light-dark(#fff,#000000);
+--ok:light-dark(#1B5E20,#7fd38a);--okbg:light-dark(#e4f2e5,#0c2414);--bad:light-dark(#A31515,#ff8f8f);--badbg:light-dark(#fbe8e8,#2a0e10);--warn:light-dark(#9a6200,#f3c66b);
 --a1:#3d6fd1;--a2:#1f9d8a;--a3:#c4487f;--a4:#e09a2a;--a5:#7b61d6;--a6:#5f9a2f;--sh:0 1px 2px rgba(15,30,60,.06),0 6px 20px rgba(15,30,60,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] header{border-bottom:1px solid #262626;box-shadow:none}:root[data-theme=dark] .hero{border:1px solid #262626}:root[data-theme=dark] .card{box-shadow:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -99,7 +100,22 @@ input[type=range]{width:100%;accent-color:var(--blue);min-height:36px}
 .cod{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:700;white-space:nowrap}
 .pr{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .pr.A{color:var(--bad)}.pr.M{color:var(--warn)}.pr.B{color:var(--mute)}
-.sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sel{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.sel .selh{background:none;padding:0;border-radius:0;display:block}.sel button.lnk{color:var(--blue);font-size:14px;padding:4px 2px;line-height:1.4}
+.selg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.selh{width:100%;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.labrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 6px}.labrow .lab{margin:0}
+.lnk{border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;font-size:14px;min-height:36px;padding:4px 2px}
+.res .rh{position:sticky;top:0;z-index:1;background:var(--soft);cursor:default;justify-content:space-between;flex-wrap:wrap}.res .rh:hover{background:var(--soft)}
+.res .ck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--on)}
+.res .on{background:var(--blue2)}.res .on .ck{background:var(--blue);border-color:var(--blue)}
+.pw{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.pie{flex:none;width:150px;height:150px;border-radius:50%;display:grid;place-items:center}
+.pie>div{width:92px;height:92px;border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);line-height:1.2}.pie b{display:block;font-size:22px;color:var(--ink)}
+.plg{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.plg div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.plg i{width:12px;height:12px;border-radius:3px}.plg .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plg .lo{color:var(--bad);font-weight:700}.plg .hi{color:var(--ok);font-weight:700}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .sel span{background:var(--blue2);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .sel button{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;color:var(--mute)}
 details.adv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:18px}
@@ -225,6 +241,109 @@ details.adv[open]>summary::after{content:"Ocultar"}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);max-width:420px;padding:22px}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:no-preference){.alt,.opt,.exc{transition:background .15s,border-color .15s,box-shadow .15s}}
+/* ===================== ESTILO 2.0 ===================== */
+@property --sw{syntax:'<number>';inherits:false;initial-value:100}
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+:root{--g1:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 55%,var(--a5)));--glow:0 8px 24px color-mix(in srgb,var(--blue) 28%,transparent);
+ --sh:0 1px 2px rgba(15,30,60,.05),0 10px 30px -8px rgba(15,30,60,.12);--sh2:0 2px 4px rgba(15,30,60,.06),0 18px 40px -12px rgba(15,30,60,.22);--ease:cubic-bezier(.2,.8,.2,1)}
+body{background:radial-gradient(900px 520px at 0% -8%,light-dark(#dbe6ff,#000),transparent 70%),radial-gradient(800px 480px at 105% 0%,light-dark(#d6f2ec,#000),transparent 70%),var(--bg);background-attachment:fixed}
+header{background:linear-gradient(120deg,light-dark(#0b2150,#000) 0%,light-dark(#16397a,#000) 55%,light-dark(#2a56b0,#000) 100%);box-shadow:0 6px 24px -10px rgba(10,25,60,.5)}
+.brand .lg{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+nav{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:14px}
+nav a{border-radius:10px;transition:background .2s,opacity .2s,transform .2s}nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+nav a[aria-current=page]{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tools button{transition:background .2s,transform .15s}.tools button:hover{background:rgba(255,255,255,.12)}
+.card{border-radius:20px;border-color:color-mix(in srgb,var(--line) 75%,transparent);box-shadow:var(--sh)}
+h3{letter-spacing:-.01em}h2{letter-spacing:-.02em}
+.step{background:var(--g1);box-shadow:var(--glow);width:30px;height:30px}
+.btn{background:var(--g1);border-color:transparent;box-shadow:var(--glow);border-radius:14px;transition:transform .15s var(--ease),box-shadow .2s,filter .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}.btn:active:not(:disabled){transform:scale(.97)}
+.btn.sec{background:transparent;border-color:var(--blue);box-shadow:none}.btn.sec:hover:not(:disabled){background:var(--blue2)}
+.btn.bad{background:transparent;border-color:var(--bad);box-shadow:none}
+.seg button,.chip{transition:background .2s,border-color .2s,color .2s,transform .15s}.seg button:hover,.chip:hover:not(:disabled){border-color:var(--blue)}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--g1);border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--blue) 25%,transparent)}
+.seg button:active,.chip:active{transform:scale(.96)}
+input[type=text],input[type=number],select,textarea{border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 15%,transparent);outline:none}
+.opt{border-radius:16px;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s,background .2s}
+.opt:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.opt[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue),var(--glow)}
+.opt[aria-pressed=true]::after{background:var(--g1)}
+.exc{border-radius:18px;transition:transform .25s var(--ease),box-shadow .25s,border-color .2s}
+.exc:hover{transform:translateY(-4px);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--c) 55%,transparent)}
+.exc::before{height:100%;opacity:.07;background:linear-gradient(160deg,var(--c),transparent 70%)}
+.exc .n{color:var(--c)}
+.exc[aria-pressed=true]{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent),0 14px 30px -12px color-mix(in srgb,var(--c) 60%,transparent)}
+.exc[aria-pressed=true]::before{opacity:.16}
+.split{height:12px}.split i{transition:width .5s var(--ease)}
+.pbar .t i{background:var(--g1)}
+.alt{border-radius:14px;transition:transform .15s var(--ease),border-color .2s,background .2s,box-shadow .2s}
+.alt:hover:not(:disabled){transform:translateX(3px);box-shadow:var(--sh)}
+.alt[aria-pressed=true] .l{background:var(--g1);border-color:transparent}
+.alt.ok .l{background:var(--ok);border-color:var(--ok)}.alt.no .l{background:var(--bad);border-color:var(--bad)}
+.pw.sm .plg{max-width:440px}
+.bub button{transition:transform .15s,background .2s,border-color .2s}.bub button:hover{transform:scale(1.08)}
+.hero{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(135deg,light-dark(#0f2a5c,#000) 0%,light-dark(#1A3D7C,#000) 55%,light-dark(#3561c4,#000) 100%);box-shadow:var(--sh2)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.hero::before{width:320px;height:320px;right:-80px;top:-120px;background:rgba(127,211,138,.22)}
+.hero::after{width:260px;height:260px;right:30%;bottom:-160px;background:rgba(143,178,255,.25)}
+.hero>*{position:relative;z-index:1}
+.ring{box-shadow:0 0 0 6px rgba(255,255,255,.04),0 10px 40px -10px var(--rc)}
+.ring div{background:light-dark(#0f2a5c,#000)}
+.kpi div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:14px;transition:transform .2s var(--ease),background .2s}
+.kpi div:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.tabs{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:5px;gap:4px;box-shadow:var(--sh);max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:12px;transition:background .2s,color .2s}
+.tabs button:hover{color:var(--ink);background:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--g1);color:var(--on);box-shadow:var(--glow)}
+.bars .t{height:10px;border-radius:5px}.bars .t i{background:var(--g1);border-radius:5px}
+.bars .t i.lo{background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 70%,#fff 0%),var(--bad))}.bars .t i.hi{background:linear-gradient(90deg,color-mix(in srgb,var(--ok) 70%,var(--a2)),var(--ok))}
+.bars .b{transition:background .2s;border-radius:8px}.bars .b:hover{background:var(--soft)}
+.pie{box-shadow:0 10px 30px -12px rgba(15,30,60,.35);transition:transform .3s var(--ease)}.pw:hover .pie{transform:scale(1.04) rotate(-2deg)}
+.pie>div{box-shadow:inset 0 2px 8px rgba(0,0,0,.08)}
+.pw.sm{gap:14px;margin:6px 0 4px}.pw.sm .pie{width:112px;height:112px}.pw.sm .pie>div{width:70px;height:70px;font-size:12px}.pw.sm .pie b{font-size:18px}.pw.sm .plg{min-width:150px;font-size:13px;gap:2px}.pw.sm .plg div{padding:2px 0}
+.plg div{border-radius:6px;transition:background .2s}.plg div:hover{background:var(--soft)}
+.ctab div{border-radius:14px;transition:transform .2s var(--ease)}.ctab div:hover{transform:translateY(-2px)}
+.rq{border-radius:16px;transition:box-shadow .2s}.rq:hover{box-shadow:var(--sh)}
+.drop{border-radius:20px;transition:border-color .2s,background .2s,transform .2s}.drop.on{transform:scale(1.01)}
+.sol{border-radius:16px}
+dialog{border-radius:20px;box-shadow:var(--sh2)}dialog::backdrop{backdrop-filter:blur(4px)}
+:root[data-theme=dark] .hero::before,:root[data-theme=dark] .hero::after{opacity:.55}
+:root[data-theme=dark] .pie{box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+ @keyframes sweep{from{--sw:0}to{--sw:100}}
+ @keyframes ringIn{from{--p:0}}
+ @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+ @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+ @keyframes zoomIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+ @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+ @keyframes blob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,20px) scale(1.15)}}
+ @keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+ main>section:not(.hide)>*,main>section:not(.hide) .cfg>div>.card,main>section:not(.hide) .side>.card{animation:fadeUp .5s var(--ease) both}
+ main>section:not(.hide) .cfg>div>.card:nth-child(2){animation-delay:.06s}main>section:not(.hide) .cfg>div>.card:nth-child(3){animation-delay:.12s}main>section:not(.hide) .cfg>div>.card:nth-child(4){animation-delay:.18s}main>section:not(.hide) .side>.card{animation-delay:.1s}
+ [data-p]:not(.hide)>*,[data-p]:not(.hide) .g2c>*,[data-p]:not(.hide) .g3>*{animation:fadeUp .45s var(--ease) both}
+ [data-p]:not(.hide) .g2c>*:nth-child(2),[data-p]:not(.hide) .g3>*:nth-child(2),[data-p]:not(.hide)>*:nth-child(2){animation-delay:.07s}
+ [data-p]:not(.hide) .g3>*:nth-child(3),[data-p]:not(.hide)>*:nth-child(3){animation-delay:.14s}[data-p]:not(.hide)>*:nth-child(4){animation-delay:.2s}
+ .pie{-webkit-mask:conic-gradient(#000 calc(var(--sw)*1%),#0000 0);mask:conic-gradient(#000 calc(var(--sw)*1%),#0000 0);animation:sweep 1.1s var(--ease) .15s both}
+ #r-body:not(.hide) .ring{animation:ringIn 1.3s var(--ease) .1s both}
+ #r-body:not(.hide) .hero{animation:zoomIn .55s var(--ease) both}
+ #r-body:not(.hide) .kpi div{animation:fadeUp .5s var(--ease) both}
+ #r-body:not(.hide) .kpi div:nth-child(2){animation-delay:.05s}#r-body:not(.hide) .kpi div:nth-child(3){animation-delay:.1s}#r-body:not(.hide) .kpi div:nth-child(4){animation-delay:.15s}#r-body:not(.hide) .kpi div:nth-child(5){animation-delay:.2s}#r-body:not(.hide) .kpi div:nth-child(6){animation-delay:.25s}
+ .hero::before{animation:blob 14s ease-in-out infinite}.hero::after{animation:blob 18s ease-in-out infinite reverse}
+ .bars .t i{transform-origin:left;animation:grow .9s var(--ease) .1s both}
+ .bars .b:nth-child(2) .t i{animation-delay:.15s}.bars .b:nth-child(3) .t i{animation-delay:.2s}.bars .b:nth-child(4) .t i{animation-delay:.25s}.bars .b:nth-child(5) .t i{animation-delay:.3s}.bars .b:nth-child(n+6) .t i{animation-delay:.35s}
+ #p-q.qin>*{animation:fadeUp .4s var(--ease) both}#p-q.qin>*:nth-child(2){animation-delay:.04s}#p-q.qin>*:nth-child(3){animation-delay:.08s}#p-q.qin>*:nth-child(n+4){animation-delay:.12s}
+ #p-q.qin .alts>*{animation:fadeUp .4s var(--ease) both}#p-q.qin .alts>*:nth-child(2){animation-delay:.16s}#p-q.qin .alts>*:nth-child(3){animation-delay:.2s}#p-q.qin .alts>*:nth-child(4){animation-delay:.24s}#p-q.qin .alts>*:nth-child(5){animation-delay:.28s}
+ #p-q.ans .alt.ok{animation:pop .5s var(--ease)}#p-q.ans .alt.no{animation:shake .45s ease}#p-q.ans .sol{animation:fadeUp .45s var(--ease) .1s both}
+ .rq .sol,.res:not(.hide),.selg span{animation:fadeIn .3s ease both}
+ .empty .ic,.drop .ic{animation:float 3.5s ease-in-out infinite}
+ dialog[open]{animation:zoomIn .25s var(--ease)}
+ .mobar{animation:slideUp .4s var(--ease) both}
+ .split i{transform-origin:left;animation:grow .7s var(--ease) both}
+}
 </style>
 </head>
 <body>
@@ -259,32 +378,32 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
  <div class="cfg">
   <div>
    <div class="card">
-    <h3><span class="step">1</span>¿Para qué examen?</h3>
-    <p class="hint">Cada examen trae sus valores reales por defecto. Puedes cambiarlos después.</p>
+    <h3><span class="step">1</span>Examen</h3>
+    <p class="hint">Cada examen trae sus valores reales por defecto.</p>
     <div class="ex" id="c-ex"></div>
    </div>
 
    <div class="card">
-    <h3><span class="step">2</span>¿Qué quieres estudiar?</h3>
-    <p class="hint">Elige el tipo de banco y cómo se escogen los temas.</p>
+    <h3><span class="step">2</span>Contenido</h3>
+    <p class="hint">Tipo de banco y criterio de selección de temas.</p>
     <div class="opts" id="c-prod"></div>
     <span class="lab">Modo</span><div class="opts" id="c-modo"></div>
 
-    <div id="w-areas"><span class="lab" id="l-areas">Áreas</span><div class="seg" id="c-areas"></div></div>
-    <div id="w-esps"><span class="lab" id="l-esps">Especialidades</span><div class="seg" id="c-esps"></div></div>
+    <div id="w-areas"><div class="labrow"><span class="lab" id="l-areas">Áreas</span><button type="button" class="lnk" id="c-areas-all"></button></div><div class="seg" id="c-areas"></div></div>
+    <div id="w-esps"><div class="labrow"><span class="lab" id="l-esps">Especialidades</span><button type="button" class="lnk" id="c-esps-all"></button></div><div class="seg" id="c-esps"></div></div>
     <div id="w-temas"><label class="lab" for="c-q" id="l-temas">Temas y subtemas</label>
-     <input type="text" id="c-q" placeholder="Busca por nombre o código: preeclampsia, flutter, 2.1.5…" autocomplete="off">
+     <input type="text" id="c-q" placeholder="2.1.3.8 Reperfusión; flutter; preeclampsia" autocomplete="off"><p class="lim">Por código, nombre o ambos. Varias búsquedas a la vez, separadas por punto y coma.</p>
      <div class="res hide" id="c-res"></div><div class="sel" id="c-sel"></div></div>
-    <div id="w-fall"><label class="lab" for="c-fall">Subtemas fallados</label><p class="hint" style="margin-top:-2px">Pega la línea «Subtemas fallados» de tu archivo de resultados.</p><textarea id="c-fall" placeholder="Subtemas fallados: 2.4.6.1, 5.2.9.5…"></textarea><div class="sum" id="c-fall-s"></div></div>
-    <div id="w-evit"><label class="lab" for="c-evit">Subtemas a evitar <span class="mute">(opcional)</span></label><p class="hint" style="margin-top:-2px">Pega la línea «Subtemas evaluados» de bancos anteriores para no repetir conceptos.</p><textarea id="c-evit" placeholder="Subtemas evaluados: 2.1.5.5, 2.2.15.5…"></textarea><div class="sum" id="c-evit-s"></div></div>
+    <div id="w-fall"><label class="lab" for="c-fall">Subtemas fallados</label><p class="hint" style="margin-top:-2px">Línea «Subtemas fallados» del archivo de resultados.</p><textarea id="c-fall" placeholder="Subtemas fallados: 2.4.6.1, 5.2.9.5…"></textarea><div class="sum" id="c-fall-s"></div></div>
+    <div id="w-evit"><label class="lab" for="c-evit">Subtemas a evitar <span class="mute">(opcional)</span></label><p class="hint" style="margin-top:-2px">Línea «Subtemas evaluados» de bancos anteriores, para no repetir conceptos.</p><textarea id="c-evit" placeholder="Subtemas evaluados: 2.1.5.5, 2.2.15.5…"></textarea><div class="sum" id="c-evit-s"></div></div>
    </div>
 
    <div class="card">
-    <h3><span class="step">3</span>¿Cuántas y cómo?</h3>
-    <p class="hint">Tamaño del banco, tipo de pregunta y dificultad.</p>
+    <h3><span class="step">3</span>Formato</h3>
+    <p class="hint">Tamaño, tipo de pregunta y dificultad.</p>
     <span class="lab">Nombre del banco</span><input type="text" id="c-nom">
     <div class="g2">
-     <div><span class="lab">N.º de preguntas</span><div class="seg" id="c-n"></div><div id="c-nxw" class="hide" style="margin-top:8px"><input type="number" id="c-nx" min="5" max="200" placeholder="Escribe el número"><p class="lim">Entre 5 y 200 preguntas.</p></div></div>
+     <div><span class="lab">N.º de preguntas</span><div class="seg" id="c-n"></div><div id="c-nxw" class="hide" style="margin-top:8px"><input type="number" id="c-nx" min="5" max="200" placeholder="Número"><p class="lim">Entre 5 y 200 preguntas.</p></div></div>
      <div><span class="lab">Alternativas por pregunta</span><div class="seg" id="c-alt"></div></div>
     </div>
     <span class="lab">Casos clínicos y preguntas directas</span>
@@ -297,29 +416,29 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
    <details class="card adv" id="c-adv">
     <summary><span class="step">4</span>Opciones avanzadas</summary>
-    <p class="hint" style="margin-top:6px">Ya vienen con el estilo real del examen. Cámbialas solo si quieres algo distinto.</p>
-    <span class="lab">Modalidad de las preguntas</span><p class="desc">Cómo se formula la pregunta: mejor respuesta, siguiente paso, afirmación verdadera, negativa (EXCEPTO), combinación de enunciados (¿cuáles son ciertas?), cálculo, asociación (relacionar columnas) o secuencia (ordenar pasos).</p><div class="seg" id="c-mod"></div><p class="seld" id="c-mod-txt"></p>
+    <p class="hint" style="margin-top:6px">Por defecto, el estilo real del examen.</p>
+    <span class="lab">Modalidad de las preguntas</span><p class="desc">Forma en que se plantea la pregunta.</p><div class="seg" id="c-mod"></div><p class="seld" id="c-mod-txt"></p>
     <div class="pc hide" id="c-modp" style="margin-top:8px"></div><div class="sum" id="c-modp-s"></div>
-    <span class="lab">Qué evalúa la pregunta final (foco)</span><p class="desc">Qué te pide la pregunta: diagnóstico, conducta, tratamiento, examen auxiliar, etiología, mecanismo, normativa o complicación.</p><div class="seg" id="c-foco"></div><p class="seld" id="d-foco"></p>
+    <span class="lab">Qué evalúa la pregunta final (foco)</span><p class="desc">Lo que evalúa la pregunta final.</p><div class="seg" id="c-foco"></div><p class="seld" id="d-foco"></p>
     <div class="pc hide" id="c-focop" style="margin-top:8px"></div><div class="sum" id="c-focop-s"></div>
     <div class="g2">
-     <div><span class="lab">Preguntas con imagen</span><p class="desc">Preguntas con una imagen descrita en texto (ECG, radiografía, TC, lesión). El dato clave está en la descripción.</p><div class="seg" id="c-img"></div><p class="seld" id="d-img"></p><div id="c-imgp" class="hide" style="margin-top:8px"><input type="number" id="c-imgx" min="0" max="50" placeholder="% de preguntas con imagen"><p class="lim">Entre 0 y 50 %.</p></div></div>
-     <div><span class="lab">Extensión de los casos</span><p class="desc">Cuántas palabras tiene el enunciado de cada caso clínico.</p><div class="seg" id="c-ext"></div><p class="seld" id="d-ext"></p><div class="pc hide" id="c-extp" style="margin-top:8px"><div><label for="c-ext0">Mínimo (palabras)</label><input type="number" id="c-ext0" min="20" max="110"></div><div><label for="c-ext1">Máximo (palabras)</label><input type="number" id="c-ext1" min="20" max="110"></div><p class="lim" style="grid-column:1/-1">Entre 20 y 110 palabras; el mínimo debe ser menor que el máximo.</p></div></div>
-     <div id="w-ctx"><span class="lab">Contexto peruano</span><p class="desc">Cuánto aparecen procedencias, enfermedades y situaciones propias del Perú.</p><div class="seg" id="c-ctx"></div><p class="seld" id="d-ctx"></p><input type="text" id="c-ctxt" maxlength="150" class="hide" style="margin-top:8px" placeholder="Ej.: más casos de altura y de la selva"></div>
-     <div><span class="lab">Verificación MBE</span><p class="desc">Cuánto verifica Claude en guías y fuentes vigentes antes de escribir.</p><div class="seg" id="c-mbe"></div><p class="seld" id="d-mbe"></p><input type="text" id="c-mbet" maxlength="150" class="hide" style="margin-top:8px" placeholder="Ej.: verificar normativa MINSA y todas las dosis"></div>
-     <div id="w-ord"><span class="lab">Orden de las preguntas</span><p class="desc">Cómo se ordenan las preguntas del simulacro.</p><div class="seg" id="c-ord"></div><p class="seld" id="d-ord"></p><input type="text" id="c-ordt" maxlength="150" class="hide" style="margin-top:8px" placeholder="Ej.: primero los casos clínicos, luego las directas"></div>
-     <div><span class="lab">Solucionario</span><p class="desc">Largo de la explicación de cada pregunta. El concepto clave y el análisis de cada alternativa siempre se incluyen.</p><div class="seg" id="c-prof"></div><p class="seld" id="d-prof"></p><div class="pc hide" id="c-profp" style="margin-top:8px"><div><label for="c-prof0">Explicación mín. (palabras)</label><input type="number" id="c-prof0" min="30" max="180"></div><div><label for="c-prof1">Explicación máx. (palabras)</label><input type="number" id="c-prof1" min="30" max="180"></div><p class="lim" style="grid-column:1/-1">Entre 30 y 180 palabras (de Conciso a Detallado).</p></div></div>
-     <div><span class="lab">Archivo de salida</span><p class="desc">Qué archivos te entrega el generador.</p><div class="seg" id="c-sal"></div><p class="seld" id="d-sal"></p><p class="mute hide" id="c-sal-t" style="margin:6px 0 0">El simulacro ENARM se maqueta en Parte A y Parte B.</p></div>
+     <div><span class="lab">Preguntas con imagen</span><p class="desc">Imagen descrita en texto: ECG, radiografía, TC o lesión.</p><div class="seg" id="c-img"></div><p class="seld" id="d-img"></p><div id="c-imgp" class="hide" style="margin-top:8px"><input type="number" id="c-imgx" min="0" max="50" placeholder="% de preguntas con imagen"><p class="lim">Entre 0 y 50 %.</p></div></div>
+     <div><span class="lab">Extensión de los casos</span><p class="desc">Palabras por enunciado de caso clínico.</p><div class="seg" id="c-ext"></div><p class="seld" id="d-ext"></p><div class="pc hide" id="c-extp" style="margin-top:8px"><div><label for="c-ext0">Mínimo (palabras)</label><input type="number" id="c-ext0" min="20" max="110"></div><div><label for="c-ext1">Máximo (palabras)</label><input type="number" id="c-ext1" min="20" max="110"></div><p class="lim" style="grid-column:1/-1">Entre 20 y 110 palabras; el mínimo debe ser menor que el máximo.</p></div></div>
+     <div id="w-ctx"><span class="lab">Contexto peruano</span><p class="desc">Presencia de procedencias, enfermedades y situaciones del Perú.</p><div class="seg" id="c-ctx"></div><p class="seld" id="d-ctx"></p><input type="text" id="c-ctxt" maxlength="150" class="hide" style="margin-top:8px" placeholder="Ej.: más casos de altura y de la selva"></div>
+     <div><span class="lab">Verificación MBE</span><p class="desc">Grado de verificación en guías y fuentes vigentes.</p><div class="seg" id="c-mbe"></div><p class="seld" id="d-mbe"></p><input type="text" id="c-mbet" maxlength="150" class="hide" style="margin-top:8px" placeholder="Ej.: verificar normativa MINSA y todas las dosis"></div>
+     <div id="w-ord"><span class="lab">Orden de las preguntas</span><p class="desc">Disposición de las preguntas del simulacro.</p><div class="seg" id="c-ord"></div><p class="seld" id="d-ord"></p><input type="text" id="c-ordt" maxlength="150" class="hide" style="margin-top:8px" placeholder="Ej.: primero los casos clínicos, luego las directas"></div>
+     <div><span class="lab">Solucionario</span><p class="desc">Extensión de la explicación; el concepto clave y el análisis de alternativas van siempre.</p><div class="seg" id="c-prof"></div><p class="seld" id="d-prof"></p><div class="pc hide" id="c-profp" style="margin-top:8px"><div><label for="c-prof0">Explicación mín. (palabras)</label><input type="number" id="c-prof0" min="30" max="180"></div><div><label for="c-prof1">Explicación máx. (palabras)</label><input type="number" id="c-prof1" min="30" max="180"></div><p class="lim" style="grid-column:1/-1">Entre 30 y 180 palabras (de Conciso a Detallado).</p></div></div>
+     <div><span class="lab">Archivo de salida</span><p class="desc">Archivos que entrega el generador.</p><div class="seg" id="c-sal"></div><p class="seld" id="d-sal"></p><p class="mute hide" id="c-sal-t" style="margin:6px 0 0">El simulacro ENARM se maqueta en Parte A y Parte B.</p></div>
     </div>
-    <label class="lab" for="c-ind">Indicaciones adicionales</label><p class="desc">Cualquier pedido extra en tus palabras. Se agrega tal cual al final de la plantilla.</p>
+    <label class="lab" for="c-ind">Indicaciones adicionales</label><p class="desc">Pedidos adicionales; se añaden tal cual al final de la plantilla.</p>
     <textarea id="c-ind" placeholder="Ej.: más casos con gases arteriales; evitar ciencias básicas"></textarea>
    </details>
   </div>
 
   <aside class="side">
    <div class="card">
-    <h3>Tu plantilla</h3>
-    <div class="resumen" id="c-resumen"></div>
+    <h3>Plantilla</h3>
+    <p class="mute" id="c-pie-t" style="margin:8px 0 0;font-weight:700">Reparto estimado</p><div class="pw sm" id="c-pie"></div><div class="resumen" id="c-resumen"></div>
     <div id="c-warn"></div>
     <button class="btn big" id="c-copy" style="width:100%"><svg class="i"><use href="#i-copy"/></svg>Copiar plantilla</button>
     <p class="mute" id="c-copy-m" style="text-align:center;margin:8px 0 0"></p>
@@ -336,12 +455,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
  <div id="p-load">
   <div id="p-resume"></div>
   <div class="card">
-   <h2>Carga tu banco</h2>
-   <p class="hint">El archivo .md que te dio el generador. Puedes elegir varios a la vez (por ejemplo, la Parte A y la Parte B).</p>
+   <h2>Cargar banco</h2>
+   <p class="hint">Archivo .md del generador; admite varios a la vez, como la Parte A y la Parte B.</p>
    <div class="drop" id="p-drop"><div class="ic"><svg class="i"><use href="#i-up"/></svg></div>
-    <p style="margin:0 0 12px;font-size:17px"><b>Arrastra aquí tu banco</b><br><span class="mute">o</span></p>
+    <p style="margin:0 0 12px;font-size:17px"><b>Arrastrar aquí el banco</b><br><span class="mute">o</span></p>
     <label class="btn big">Elegir archivo<input type="file" id="p-file" accept=".md,.txt,text/markdown,text/plain" multiple class="hide"></label></div>
-   <details style="margin-top:14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--blue);font-weight:700">O pega el texto del banco</summary>
+   <details style="margin-top:14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--blue);font-weight:700">O pegar el texto del banco</summary>
     <textarea id="p-paste" style="min-height:160px" placeholder="# Banco …"></textarea>
     <button class="btn sec" id="p-paste-b" style="margin-top:8px">Cargar texto</button></details>
    <div id="p-msgs"></div>
@@ -353,23 +472,23 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
    <p class="mute" style="margin:0" id="p-ex"></p>
    <h2 id="p-tit"></h2>
    <div class="chips" id="p-chips"></div>
-   <div class="split" id="p-dist"></div><div class="legend2" id="p-distl"></div>
+   <div class="pw sm" id="p-dist" style="margin-top:12px"></div>
    <div id="p-warn"></div>
   </div>
   <div class="card">
    <div class="row" style="justify-content:space-between"><h3>Filtrar preguntas</h3><button class="btn sec" id="pf-clear">Quitar filtros</button></div>
-   <p class="hint">Opcional: sin filtros resuelves todo el banco. Puedes elegir varias opciones en cada grupo.</p>
-   <div id="pf-area-w"><span class="lab">Área</span><div class="seg" id="pf-area"></div></div>
-   <div id="pf-esp-w"><span class="lab">Especialidad</span><div class="seg" id="pf-esp"></div></div>
-   <div id="pf-niv-w"><span class="lab">Nivel</span><div class="seg" id="pf-niv"></div></div>
-   <div id="pf-tipo-w"><span class="lab">Tipo</span><div class="seg" id="pf-tipo"></div></div>
-   <div id="pf-mod-w"><span class="lab">Modalidad</span><div class="seg" id="pf-mod"></div></div>
+   <p class="hint">Opcional: sin filtros se resuelve todo el banco. Cada grupo admite varias opciones.</p>
+   <div id="pf-area-w"><div class="labrow"><span class="lab">Área</span><button type="button" class="lnk" id="pf-area-all"></button></div><div class="seg" id="pf-area"></div></div>
+   <div id="pf-esp-w"><div class="labrow"><span class="lab">Especialidad</span><button type="button" class="lnk" id="pf-esp-all"></button></div><div class="seg" id="pf-esp"></div></div>
+   <div id="pf-niv-w"><div class="labrow"><span class="lab">Nivel</span><button type="button" class="lnk" id="pf-niv-all"></button></div><div class="seg" id="pf-niv"></div></div>
+   <div id="pf-tipo-w"><div class="labrow"><span class="lab">Tipo</span><button type="button" class="lnk" id="pf-tipo-all"></button></div><div class="seg" id="pf-tipo"></div></div>
+   <div id="pf-mod-w"><div class="labrow"><span class="lab">Modalidad</span><button type="button" class="lnk" id="pf-mod-all"></button></div><div class="seg" id="pf-mod"></div></div>
    <div id="pf-img-w"><span class="lab">Imagen</span><div class="seg" id="pf-img"></div></div>
    <div class="g2"><div><label class="lab" for="pf-max">Cantidad máxima (al azar)</label><input type="number" id="pf-max" min="1" placeholder="Todas"><p class="lim" id="pf-max-t"></p></div></div>
    <div class="msg i" id="pf-n" style="margin-bottom:0"></div>
   </div>
   <div class="card">
-   <h3>¿Cómo quieres resolverlo?</h3>
+   <h3>Modo de resolución</h3>
    <div class="opts" id="p-modo" style="margin-top:12px"></div>
    <div class="g2">
     <div id="w-lim"><label class="lab" for="p-lim">Tiempo límite (minutos)</label><input type="number" id="p-lim" min="1"><p class="mute" id="p-lim-t" style="margin:6px 0 0"></p></div>
@@ -395,31 +514,33 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <!-- ======================= RESULTADOS ======================= -->
 <section id="v-resultados" class="hide">
- <div class="card empty hide" id="r-empty"><div class="ic"><svg class="i" style="width:30px;height:30px"><use href="#i-res"/></svg></div><h2>Aún no hay resultados</h2><p class="hint">Termina un banco en Practicar y aquí verás tu análisis.</p><a class="btn" href="#practicar">Ir a Practicar</a></div>
+ <div class="card empty hide" id="r-empty"><div class="ic"><svg class="i" style="width:30px;height:30px"><use href="#i-res"/></svg></div><h2>Aún no hay resultados</h2><p class="hint">El análisis aparece al terminar un banco en Practicar.</p><a class="btn" href="#practicar">Ir a Practicar</a></div>
  <div id="r-body" class="hide">
   <div class="hero">
    <div class="ring" id="r-ring"><div><span><b id="r-pct"></b><br><span style="opacity:.8;font-size:14px">de acierto</span></span></div></div>
    <div><p class="sub" id="r-sub" style="margin:0"></p><h2 id="r-tit"></h2><div class="row" style="gap:8px;margin:8px 0 6px"><span class="badge" id="r-nota" style="margin:0"></span><span class="badge" id="r-meta" style="margin:0"></span></div><p class="sub" id="r-notad" style="margin:0 0 12px;font-size:13.5px"></p><div class="kpi" id="r-kpi"></div></div>
   </div>
-  <div class="tabs" role="tablist" id="r-tabs"><button role="tab" data-t="res" aria-selected="true">Resumen</button><button role="tab" data-t="tem" aria-selected="false">Por especialidad y tema</button><button role="tab" data-t="fal" aria-selected="false">Repasar <span id="r-nf"></span></button><button role="tab" data-t="gua" aria-selected="false">Guardar</button></div>
-  <div data-p="res"><div class="card" id="r-confc"><h3>¿Qué tan seguro estabas?</h3><p class="hint">Las «seguras e incorrectas» son conceptos mal aprendidos: repásalas primero.</p><div class="ctab" id="r-conf"></div></div><div class="g2c"><div class="card"><h3>Por área</h3><p class="hint">La línea marca la meta de 85 %.</p><div class="bars" id="r-area"></div></div><div class="card"><h3>Por nivel, tipo y modalidad</h3><p class="hint">La línea marca la meta de 85 %.</p><div class="bars" id="r-niv"></div></div></div></div>
-  <div data-p="tem" class="hide"><div class="card"><h3>Por especialidad</h3><div class="bars" id="r-esp"></div></div><div class="card"><h3>Por tema</h3><p class="hint">Ordenados del más débil al más fuerte.</p><div class="bars" id="r-tema"></div></div></div>
+  <div class="tabs" role="tablist" id="r-tabs"><button role="tab" data-t="res" aria-selected="true">Resumen</button><button role="tab" data-t="tem" aria-selected="false">Por contenido</button><button role="tab" data-t="tip" aria-selected="false">Por tipo de pregunta</button><button role="tab" data-t="fal" aria-selected="false">Repasar <span id="r-nf"></span></button><button role="tab" data-t="gua" aria-selected="false">Guardar</button></div>
+  <div data-p="res"><div class="g2c"><div class="card"><h3>Resultado</h3><div class="pw" id="r-pres"></div></div><div class="card"><h3>Seguridad al responder</h3><div class="pw" id="r-pseg"></div></div></div>
+   <div class="card" id="r-confc"><h3>Seguridad y acierto</h3><p class="hint">Las «seguras e incorrectas» son conceptos mal aprendidos: conviene repasarlas primero.</p><div class="ctab" id="r-conf"></div></div></div>
+  <div data-p="tem" class="hide"><p class="hint">Acierto por contenido. La línea marca la meta de 85 %.</p><div class="g2c"><div class="card"><h3>Reparto por área</h3><div class="pw" id="r-parea"></div></div><div class="card"><h3>Acierto por área</h3><div class="bars" id="r-area"></div></div></div><div class="card"><h3>Por especialidad</h3><div class="bars" id="r-esp"></div></div><div class="card"><h3>Por tema</h3><p class="hint">Del más débil al más fuerte.</p><div class="bars" id="r-tema"></div></div></div>
+  <div data-p="tip" class="hide"><p class="hint">Reparto de las preguntas y acierto de cada grupo; en rojo, bajo 70 %; en verde, desde la meta de 85 %.</p><div class="g3"><div class="card"><h3>Por nivel</h3><div class="pw" id="r-pniv"></div></div><div class="card"><h3>Por tipo</h3><div class="pw" id="r-ptipo"></div></div><div class="card"><h3>Por modalidad</h3><div class="pw" id="r-pmod"></div></div></div></div>
   <div data-p="fal" class="hide"><div class="card"><div class="row" style="justify-content:space-between"><h3>Repasar preguntas</h3><button class="btn sec" id="r-rev">Revisar todo el banco</button></div>
-   <p class="hint">Elige qué preguntas ver. Toca «Ver solución» para abrirla aquí mismo.</p>
+   <p class="hint">Selección de preguntas para revisar; «Ver solución» la despliega aquí mismo.</p>
    <div id="r-sel1"></div>
    <div class="row" style="margin:14px 0 4px"><button class="btn" id="r-again"><svg class="i"><use href="#i-redo"/></svg><span>Resolver de nuevo</span></button></div>
-   <p class="mute" style="margin:0 0 6px">Resolver de nuevo reemplaza los resultados actuales: descarga antes tu .txt.</p><div id="r-fl"></div></div></div>
+   <p class="mute" style="margin:0 0 6px">Resolver de nuevo reemplaza los resultados actuales; conviene descargar antes el .txt.</p><div id="r-fl"></div></div></div>
   <div data-p="gua" class="hide">
-   <div class="card"><h3>Guarda tus resultados</h3><p class="hint">El visor no guarda historial: descarga el archivo antes de cargar otro banco.</p>
+   <div class="card"><h3>Guardar resultados</h3><p class="hint">El visor no guarda historial: conviene descargar el archivo antes de cargar otro banco.</p>
     <label class="lab" for="r-rn" style="margin-top:0">Nombre de los resultados</label><input type="text" id="r-rn" maxlength="120" style="margin-bottom:12px">
     <div class="row"><button class="btn big" id="r-dl"><svg class="i"><use href="#i-dl"/></svg>Descargar resultados (.txt)</button><button class="btn sec" id="r-cp"><svg class="i"><use href="#i-copy"/></svg>Copiar resultados</button></div>
     <p class="mute" id="r-m"></p></div>
-   <div class="card"><h3>Para tu próximo banco</h3><p class="hint">Copia la línea que necesites y pégala en la plantilla.</p>
+   <div class="card"><h3>Para el próximo banco</h3><p class="hint">Líneas listas para pegar en la plantilla.</p>
     <div class="save">
      <div class="box"><b>Subtemas fallados</b><p class="mute" style="margin:2px 0 8px">Para el modo Repaso de errores.</p><pre class="out" id="r-fall" style="max-height:110px"></pre><div class="row"><button class="btn sec" data-cp="r-fall">Copiar</button><button class="btn" id="r-rep">Armar repaso de errores</button></div></div>
      <div class="box"><b>Subtemas evaluados</b><p class="mute" style="margin:2px 0 8px">Para «Subtemas a evitar» en el próximo banco.</p><pre class="out" id="r-eval" style="max-height:110px"></pre><button class="btn sec" data-cp="r-eval">Copiar</button></div>
     </div></div>
-   <div class="card"><h3>Mini-banco</h3><p class="hint">Guarda preguntas de este banco como un .md para repasarlas otro día en esta web.</p>
+   <div class="card"><h3>Mini-banco</h3><p class="hint">Preguntas de este banco en un .md, para repasarlas otro día en esta web.</p>
     <div id="r-sel2"></div>
     <label class="lab" for="r-mbn">Nombre del mini-banco</label><input type="text" id="r-mbn" maxlength="120">
     <div class="row" style="margin-top:12px"><button class="btn" id="r-mb"><svg class="i"><use href="#i-dl"/></svg>Descargar mini-banco (.md)</button></div><p class="mute" id="r-mbm2"></p></div>
@@ -453,7 +574,7 @@ const FOCO=['Diagnóstico','Conducta','Tratamiento','Examen','Etiología','Mecan
 const MODP=['MRU-SMP','Afirmación','Negativa','Combinación','Cálculo','Asociación','Secuencia'];
 const AREAS=['Medicina','Cirugía','Gineco-obstetricia','Pediatría','Ciencias básicas','Salud pública'];
 const ACOL={'Medicina':'var(--a1)','Cirugía':'var(--a2)','Gineco-obstetricia':'var(--a3)','Pediatría':'var(--a4)','Ciencias básicas':'var(--a5)','Salud pública':'var(--a6)'};
-const MODOS={'Oficial':'Reparto por prioridad: 50 % alta, 30 % media, 20 % baja.','Alto rendimiento':'Solo temas de prioridad alta y media.','Cobertura':'Temas que casi no salen, para completar el temario.','Temas específicos':'Solo los temas o subtemas que elijas.','Repaso de errores':'Vuelve sobre los subtemas que fallaste, con casos nuevos.'};
+const MODOS={'Oficial':'Reparto por prioridad: 50 % alta, 30 % media, 20 % baja.','Alto rendimiento':'Solo temas de prioridad alta y media.','Cobertura':'Temas poco frecuentes, para completar el temario.','Temas específicos':'Solo los temas o subtemas seleccionados.','Repaso de errores':'Subtemas fallados, con casos nuevos.'};
 const PRODS={'Simulacro':'Examen completo con la distribución real por áreas.','Banco temático':'Una o varias especialidades o temas concretos.'};
 const NIVP={'Por defecto':null,'Más fácil':[40,50,10],'Más difícil':[20,50,30],'Personalizado':'p'};
 let SIL=null,T={},S={},espArea={};
@@ -464,7 +585,7 @@ function seg(el,opts,val,on,lab){const b=$(el);b.innerHTML=opts.map(o=>`<button 
 function cards(el,map,val,on){const b=$(el);b.innerHTML=Object.entries(map).map(([k,d])=>`<button type="button" class="opt" aria-pressed="${k===val}" data-v="${esc(k)}"><b>${esc(k)}</b><span>${esc(d)}</span></button>`).join('');
  b.onclick=e=>{const t=e.target.closest('button');if(!t)return;[...b.children].forEach(x=>x.setAttribute('aria-pressed',x===t));on(t.dataset.v)}}
 function ask(txt){return new Promise(r=>{const d=$('#dlg');$('#dlg-t').textContent=txt;$('#dlg-si').onclick=()=>{d.close();r(true)};$('#dlg-no').onclick=()=>{d.close();r(false)};d.showModal()})}
-async function copy(text,msgEl){try{await navigator.clipboard.writeText(text);if(msgEl)msgEl.textContent='Copiado.'}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();if(msgEl)msgEl.textContent=ok?'Copiado.':'No se pudo copiar: abre «Ver el texto completo» y cópialo.'}}
+async function copy(text,msgEl){try{await navigator.clipboard.writeText(text);if(msgEl)msgEl.textContent='Copiado.'}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();if(msgEl)msgEl.textContent=ok?'Copiado.':'No se pudo copiar: el texto está en «Ver el texto completo».'}}
 const fmtT=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
 const fmtL=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h} h ${m} min`:m?`${m} min ${x} s`:`${x} s`};
 const hoy=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -502,9 +623,13 @@ function buildCfg(){
  cards('#c-modo',modos,C.modo,v=>{C.modo=v;autoNom();buildCfg()});
  $('#c-areas').innerHTML=AREAS.map(a=>`<button type="button" class="chip" aria-pressed="${C.areas.includes(a)}" data-v="${esc(a)}"><b style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${ACOL[a]};margin-right:6px"></b>${esc(a)}</button>`).join('');
  $('#c-areas').onclick=e=>{const t=e.target.closest('button');if(!t)return;const a=t.dataset.v;C.areas=C.areas.includes(a)?C.areas.filter(x=>x!==a):[...C.areas,a];C.esps=C.esps.filter(x=>!C.areas.length||C.areas.includes(espArea[x]));buildCfg()};
+ const aAll=C.areas.length===AREAS.length;$('#c-areas-all').textContent=aAll?'Quitar todas':'Seleccionar todas';
+ $('#c-areas-all').onclick=()=>{C.areas=aAll?[]:[...AREAS];C.esps=C.esps.filter(x=>!C.areas.length||C.areas.includes(espArea[x]));buildCfg()};
  const esps={};SIL.temas.forEach(t=>{if(!C.areas.length||C.areas.includes(t[1]))esps[t[2]]=(esps[t[2]]||0)+t[5][ai]});
  $('#c-esps').innerHTML=Object.entries(esps).sort((a,b)=>b[1]-a[1]).map(([e,p])=>`<button type="button" class="chip${p>0?'':' cero'}" aria-pressed="${C.esps.includes(e)}" data-v="${esc(e)}">${esc(e)} <span class="mute">${p>0?p.toFixed(1).replace('.',',')+' %':'0 % en el histórico'}</span></button>`).join('');
- $('#c-esps').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=t.dataset.v;C.esps=C.esps.includes(x)?C.esps.filter(y=>y!==x):[...C.esps,x];t.setAttribute('aria-pressed',C.esps.includes(x));autoNom();out()};
+ $('#c-esps').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=t.dataset.v;C.esps=C.esps.includes(x)?C.esps.filter(y=>y!==x):[...C.esps,x];t.setAttribute('aria-pressed',C.esps.includes(x));eAllTxt();autoNom();out()};
+ const eKeys=Object.keys(esps),eAll=()=>eKeys.length&&eKeys.every(x=>C.esps.includes(x)),eAllTxt=()=>{$('#c-esps-all').textContent=eAll()?'Quitar todas':'Seleccionar todas'};eAllTxt();
+ $('#c-esps-all').onclick=()=>{C.esps=eAll()?[]:[...eKeys];autoNom();buildCfg()};
  renderSel();
  $('#c-fall').value=C.fall;$('#c-fall').oninput=e=>{C.fall=e.target.value;out()};
  $('#c-evit').value=C.evit;$('#c-evit').oninput=e=>{C.evit=e.target.value;out()};
@@ -550,30 +675,45 @@ function refresh(){
  $('#l-esps').textContent='Especialidades (% del examen '+C.ex+')';
  show('#w-ord',sim);show('#w-ctx',d.ctx);
  show('#c-modp',C.mod==='Personalizada');show('#c-modp-s',C.mod==='Personalizada');
- $('#c-mod-txt').textContent=C.mod==='Estilo real'?`Como el ${C.ex} real: ${d.mod}.`:C.mod==='Entrenamiento'?'Más variedad para practicar: 60 % mejor respuesta única o siguiente paso · 20 % afirmación o negativa · 15 % cálculo o combinación · 5 % asociación (relacionar columnas) o secuencia (ordenar pasos).':'Tú defines el porcentaje de cada forma de preguntar.';
- $('#d-foco').textContent=C.foco==='Estilo real'?`Como el ${C.ex} real: `+FOCO.map((f,i)=>`${f} ${d.foco[i]} %`).join(' · ')+'.':'Tú defines el porcentaje de cada foco.';
- $('#d-img').textContent=C.img?`Unas ${Math.round(C.n*C.img/100)} de ${C.n} preguntas llevarán una imagen descrita.`:'Ninguna pregunta llevará imagen.';
- $('#d-ext').textContent={Real:`Casos del largo del examen real (${d.ext} palabras).`,Extendida:'Casos más largos y con más datos (40-110 palabras), para entrenar lectura e integración.',Personalizada:`Tú defines el rango: ${C.ext2[0]}-${C.ext2[1]} palabras.`}[C.ext];
- $('#d-ctx').textContent={Normal:'Procedencias, enfermedades y ocupaciones peruanas cuando aportan al caso.',Alto:'Más casos con contexto peruano: altura, selva, enfermedades regionales, ocupaciones.',Bajo:'Casos más neutros, con poco contexto regional.',Personalizado:'Describe abajo el contexto que quieres.'}[C.ctx];
- $('#d-mbe').textContent={'Datos sensibles':'Verifica lo que cambia con el tiempo: puntos de corte, criterios, primera línea, dosis y normativa. Recomendado.','Completa':'Además verifica la fuente citada de cada pregunta. Más lento, más seguro.','Mínima':'Solo verifica normativa y datos recientes o discutidos. Más rápido, menos seguro.','Personalizada':'Describe abajo qué verificar (nunca menos que Mínima).'}[C.mbe];
- $('#d-ord').textContent={Intercalado:'Las áreas se mezclan a lo largo del simulacro.','Por áreas':'Agrupadas por área: Medicina, Cirugía, Gineco-obstetricia, Pediatría, Ciencias básicas y Salud pública.',Personalizado:'Describe abajo el orden que quieres.'}[C.ord];
- $('#d-prof').textContent={Conciso:'Explicación breve, de 30-60 palabras.',Intermedio:'Explicación de 60-110 palabras con dato clave, mecanismo y conducta. Recomendado.',Detallado:'Explicación de 110-180 palabras, con más mecanismo y diagnóstico diferencial.',Personalizado:`Tú defines el rango: ${C.profR[0]}-${C.profR[1]} palabras.`}[C.prof];
- $('#d-sal').textContent=C.sal==='.md'?'Solo el banco para esta web: más rápido y gasta menos.':'Además un PDF para imprimir: portada, preguntas, claves, solucionario y autoevaluación.';
+ $('#c-mod-txt').textContent=C.mod==='Estilo real'?`Como el ${C.ex} real: ${d.mod}.`:C.mod==='Entrenamiento'?'Mayor variedad: 60 % mejor respuesta o siguiente paso · 20 % afirmación o negativa · 15 % cálculo o combinación · 5 % asociación o secuencia.':'Porcentaje definido para cada modalidad.';
+ $('#d-foco').textContent=C.foco==='Estilo real'?`Como el ${C.ex} real: `+FOCO.map((f,i)=>`${f} ${d.foco[i]} %`).join(' · ')+'.':'Porcentaje definido para cada foco.';
+ $('#d-img').textContent=C.img?`Unas ${Math.round(C.n*C.img/100)} de ${C.n} preguntas con imagen.`:'Sin preguntas con imagen.';
+ $('#d-ext').textContent={Real:`Largo del examen real: ${d.ext} palabras.`,Extendida:'Casos más largos y ricos en datos: 40-110 palabras.',Personalizada:`Rango definido: ${C.ext2[0]}-${C.ext2[1]} palabras.`}[C.ext];
+ $('#d-ctx').textContent={Normal:'Contexto peruano cuando aporta al caso.',Alto:'Mayor presencia de altura, selva y enfermedades regionales.',Bajo:'Casos neutros, con poco contexto regional.',Personalizado:'Contexto descrito en el campo inferior.'}[C.ctx];
+ $('#d-mbe').textContent={'Datos sensibles':'Puntos de corte, criterios, primera línea, dosis y normativa. Recomendada.','Completa':'Añade la fuente citada de cada pregunta. Más lenta y segura.','Mínima':'Solo normativa y datos recientes. Más rápida, menos segura.','Personalizada':'Alcance descrito en el campo inferior; nunca menor que Mínima.'}[C.mbe];
+ $('#d-ord').textContent={Intercalado:'Áreas mezcladas a lo largo del simulacro.','Por áreas':'Preguntas agrupadas por área.',Personalizado:'Orden descrito en el campo inferior.'}[C.ord];
+ $('#d-prof').textContent={Conciso:'Explicación de 30-60 palabras.',Intermedio:'60-110 palabras: dato clave, mecanismo y conducta. Recomendado.',Detallado:'110-180 palabras, con mecanismo y diagnóstico diferencial.',Personalizado:`Rango definido: ${C.profR[0]}-${C.profR[1]} palabras.`}[C.prof];
+ $('#d-sal').textContent=C.sal==='.md'?'Solo el banco para esta web: más rápido y económico.':'Añade un PDF para imprimir: portada, preguntas, claves, solucionario y autoevaluación.';
  show('#c-focop',C.foco==='Personalizado');show('#c-focop-s',C.foco==='Personalizado');
  show('#c-sal-t',C.sal!=='.md'&&C.ex==='ENARM'&&sim);
  show('#c-imgp',C.imgC);show('#c-extp',C.ext==='Personalizada');show('#c-ctxt',C.ctx==='Personalizado');show('#c-mbet',C.mbe==='Personalizada');show('#c-ordt',C.ord==='Personalizado');show('#c-profp',C.prof==='Personalizado');
  ['#c-ctxt','#c-mbet','#c-ordt'].forEach(id=>$(id).placeholder=$(id).placeholder.replace(/ \(máx\. 150 caracteres\)$/,'')+' (máx. 150 caracteres)');
  out()}
-function renderSel(){$('#c-sel').innerHTML=C.sel.map((c,i)=>`<span><b class="cod">${esc(c)}</b> ${esc(nombre(c))}<button type="button" aria-label="Quitar" data-i="${i}">×</button></span>`).join('');
- $('#c-sel').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.sel.splice(+b.dataset.i,1);renderSel();autoNom();out()}}
-function buscar(q){const r=$('#c-res');q=norm(q.trim());if(q.length<2){r.classList.add('hide');return}
- const ai=EXI[C.ex],res=[];
- for(const t of SIL.temas){if(t[0].startsWith(q)||norm(t[3]).includes(q))res.push({c:t[0],n:t[3],r:`${t[1]} › ${t[2]}`,p:t[6][ai],k:'Tema'});if(res.length>14)break}
- for(const s of SIL.subtemas){if(res.length>30)break;if(s[0].startsWith(q)||norm(s[1]).includes(q)){const t=T[s[0].split('.').slice(0,3).join('.')];res.push({c:s[0],n:s[1],r:t?`${t[2]} › ${t[3]}`:'',p:t?t[6][ai]:'B',k:'Subtema'})}}
- r.innerHTML=res.length?res.map(o=>`<div data-c="${esc(o.c)}"><span class="cod">${esc(o.c)}</span><span style="flex:1">${esc(o.n)}<br><span class="mute">${o.k} · ${esc(o.r)}</span></span><span class="pr ${o.p}">${{A:'Alta',M:'Media',B:'Baja'}[o.p]}</span></div>`).join(''):'<div class="mute">Sin resultados</div>';
+function renderSel(){const g=[['Temas',C.sel.filter(c=>T[c])],['Subtemas',C.sel.filter(c=>!T[c])]].filter(x=>x[1].length);
+ $('#c-sel').innerHTML=g.map(([h,cs])=>`<div class="selg"><span class="selh">${h} · ${cs.length}</span>${cs.map(c=>`<span><b class="cod">${esc(c)}</b> ${esc(nombre(c))}<button type="button" aria-label="Quitar ${esc(c)}" data-c="${esc(c)}">×</button></span>`).join('')}</div>`).join('')+(C.sel.length>1?'<div><button type="button" class="lnk" data-c="*">Quitar todos</button></div>':'');
+ $('#c-sel').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;C.sel=b.dataset.c==='*'?[]:C.sel.filter(x=>x!==b.dataset.c);renderSel();pintaRes();autoNom();out()}}
+let RES=[];
+function itemDe(c){const ai=EXI[C.ex];if(T[c]){const t=T[c];return{c,n:t[3],r:`${t[1]} › ${t[2]}`,p:t[6][ai],k:'Tema'}}
+ if(S[c]){const t=T[c.split('.').slice(0,3).join('.')];return{c,n:S[c],r:t?`${t[2]} › ${t[3]}`:'',p:t?t[6][ai]:'B',k:'Subtema'}}return null}
+function buscar(raw){const qs=String(raw).split(/[;\n]+/).map(x=>norm(x.trim())).filter(x=>x.length>=2);RES=[];
+ if(!qs.length){$('#c-res').classList.add('hide');return}
+ const seen=new Set(),add=c=>{if(!seen.has(c)&&RES.length<80){const o=itemDe(c);if(o){seen.add(c);RES.push(o)}}};
+ const todos=[...SIL.temas.map(t=>[t[0],t[3]]),...SIL.subtemas.map(x=>[x[0],x[1]])].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}));
+ for(const q of qs){const toks=q.split(/\s+/).filter(Boolean),num=toks.filter(w=>/^\d+(\.\d+)*\.?$/.test(w)).map(w=>w.replace(/\.$/,'')),txt=toks.filter(w=>!/^\d+(\.\d+)*\.?$/.test(w));let n=0;
+  for(const [c,nm] of todos){if(n>=30)break;if(num.every(w=>c===w||c.startsWith(w+'.'))&&(num.length||txt.length)){const h=norm(nm);if(txt.every(w=>h.includes(w))){add(c);n++}}}}
+ pintaRes()}
+function pintaRes(){const r=$('#c-res');if(!RES.length&&!$('#c-q').value.trim()){r.classList.add('hide');return}
+ const pend=RES.filter(o=>!C.sel.includes(o.c)).length;
+ r.innerHTML=RES.length?`<div class="rh"><span class="mute">${RES.length} resultado${RES.length>1?'s':''}</span><span><button type="button" class="lnk" data-a="all">${pend?'Agregar todos':'Quitar todos'}</button> · <button type="button" class="lnk" data-a="x">Cerrar</button></span></div>`+RES.map(o=>{const on=C.sel.includes(o.c);return`<div data-c="${esc(o.c)}" class="${on?'on':''}" role="checkbox" aria-checked="${on}"><span class="ck">${on?'✓':''}</span><span style="flex:1"><b class="cod">${esc(o.c)}</b> ${esc(o.n)}<br><span class="mute">${o.k} · ${esc(o.r)}</span></span><span class="pr ${o.p}">${{A:'Alta',M:'Media',B:'Baja'}[o.p]}</span></div>`}).join(''):'<div class="mute">Sin resultados</div>';
  r.classList.remove('hide')}
 $('#c-q').oninput=e=>buscar(e.target.value);
-$('#c-res').onclick=e=>{const d=e.target.closest('[data-c]');if(!d)return;if(!C.sel.includes(d.dataset.c))C.sel.push(d.dataset.c);renderSel();autoNom();out();$('#c-q').value='';$('#c-res').classList.add('hide')};
+document.addEventListener('click',e=>{if(!e.target.closest('#w-temas'))$('#c-res').classList.add('hide')});
+$('#c-q').onfocus=()=>{if(RES.length)pintaRes()};
+$('#c-res').onclick=e=>{const a=e.target.closest('button[data-a]');
+ if(a){if(a.dataset.a==='x'){$('#c-q').value='';RES=[];$('#c-res').classList.add('hide');return}
+  const pend=RES.filter(o=>!C.sel.includes(o.c));if(pend.length)C.sel.push(...pend.map(o=>o.c));else{const rc=RES.map(o=>o.c);C.sel=C.sel.filter(c=>!rc.includes(c))}}
+ else{const d=e.target.closest('[data-c]');if(!d)return;const c=d.dataset.c;C.sel=C.sel.includes(c)?C.sel.filter(x=>x!==c):[...C.sel,c]}
+ renderSel();pintaRes();autoNom();out()};
 function out(){const d=DEF[C.ex],L=[],sim=C.prod==='Simulacro',m=C.modo;
  const fallC=m==='Repaso de errores'?codigos(C.fall):[],evitC=m!=='Repaso de errores'?codigos(C.evit):[];
  const usaAreas=m!=='Repaso de errores'&&m!=='Temas específicos';
@@ -596,16 +736,22 @@ function out(){const d=DEF[C.ex],L=[],sim=C.prod==='Simulacro',m=C.modo;
  if(C.niv.reduce((a,b)=>a+b,0)!==100)warn.push('La dificultad no suma 100 %.');
  if(C.mod==='Personalizada'&&C.modp.reduce((a,b)=>a+b,0)!==100)warn.push('La modalidad no suma 100 %.');
  if(C.foco==='Personalizado'&&C.focop.reduce((a,b)=>a+b,0)!==100)warn.push('El foco no suma 100 %.');
- if(m==='Repaso de errores'&&!fallC.length)warn.push('Pega tus subtemas fallados.');
- if(m==='Temas específicos'&&!sel.length)warn.push('Elige al menos un tema o subtema.');
- if(!sim&&usaAreas&&!esps.length&&!areas.length)warn.push('Elige un área o una especialidad para el banco temático.');
+ if(m==='Repaso de errores'&&!fallC.length)warn.push('Faltan los subtemas fallados.');
+ if(m==='Temas específicos'&&!sel.length)warn.push('Falta seleccionar al menos un tema o subtema.');
+ if(!sim&&usaAreas&&!esps.length&&!areas.length)warn.push('Falta un área o una especialidad para el banco temático.');
  if(!(C.n>=5&&C.n<=200))warn.push('El número de preguntas debe estar entre 5 y 200.');
- if(C.ext==='Personalizada'&&!(C.ext2[0]>=20&&C.ext2[1]<=110&&C.ext2[1]>C.ext2[0]))warn.push('Revisa el rango de extensión de los casos.');
- if(C.prof==='Personalizado'&&!(C.profR[0]>=30&&C.profR[1]<=180&&C.profR[1]>C.profR[0]))warn.push('Revisa el rango de palabras del solucionario.');
- [[C.ctx,C.ctxT,'el contexto personalizado',d.ctx],[C.mbe,C.mbeT,'la verificación personalizada',true],[sim?C.ord:'',C.ordT,'el orden personalizado',true]].forEach(([v,t,n,on])=>{if(on&&/^Personalizad/.test(v)&&!t.trim())warn.push(`Describe ${n}.`)});
+ if(C.ext==='Personalizada'&&!(C.ext2[0]>=20&&C.ext2[1]<=110&&C.ext2[1]>C.ext2[0]))warn.push('El rango de extensión de los casos no es válido.');
+ if(C.prof==='Personalizado'&&!(C.profR[0]>=30&&C.profR[1]<=180&&C.profR[1]>C.profR[0]))warn.push('El rango de palabras del solucionario no es válido.');
+ [[C.ctx,C.ctxT,'el contexto personalizado',d.ctx],[C.mbe,C.mbeT,'la verificación personalizada',true],[sim?C.ord:'',C.ordT,'el orden personalizado',true]].forEach(([v,t,n,on])=>{if(on&&/^Personalizad/.test(v)&&!t.trim())warn.push(`Falta describir ${n}.`)});
  $('#c-fall-s').textContent=m==='Repaso de errores'?`${fallC.length} subtemas reconocidos`:'';$('#c-evit-s').textContent=evitC.length?`${evitC.length} subtemas reconocidos`:'';
  const cont=m==='Temas específicos'?`${sel.length} tema(s) o subtema(s)`:m==='Repaso de errores'?`${fallC.length} subtemas fallados`:(esps.length?esps.join(', '):areas.length?areas.join(', '):'Todas las áreas');
  const rows=[['Examen',C.ex],['Banco',C.prod],['Modo',m],['Contenido',cont],['Preguntas',`${C.n} · ${C.alts} alternativas`],['Con imagen',C.img+' %'],['Casos / directas',`${C.tipo} / ${100-C.tipo} %`],['Dificultad',C.niv.join(' · ')+' %'],['Salida',C.sal]];
+ {const ai=EXI[C.ex],byE=esps.length,acc={};
+  if(usaAreas)SIL.temas.forEach(t=>{if(areas.length&&!areas.includes(t[1]))return;if(byE&&!esps.includes(t[2]))return;const k=byE?t[2]:t[1];acc[k]=(acc[k]||0)+t[5][ai]});
+  const tot=Object.values(acc).reduce((a,b)=>a+b,0),PL=['var(--a1)','var(--a2)','var(--a3)','var(--a4)','var(--a5)','var(--a6)'];
+  const ent=Object.entries(acc).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]),top=ent.slice(0,5),resto=ent.slice(5).reduce((a,e)=>a+e[1],0);
+  const parts=top.map(([k,v],i)=>[k,Math.round(C.n*v/tot),byE?PL[i%6]:(ACOL[k]||PL[i%6])]);if(resto)parts.push(['Otras',Math.round(C.n*resto/tot),'var(--mute)']);
+  const sig=JSON.stringify(parts);show('#c-pie',!!tot);show('#c-pie-t',!!tot);if(tot&&out.sig!==sig){out.sig=sig;pie('#c-pie',parts,`<b>${C.n}</b>preguntas`)}}
  $('#c-resumen').innerHTML=rows.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
  $('#c-warn').innerHTML=warn.length?`<div class="warnbox">${warn.map(esc).join('<br>')}</div>`:'';
  $('#c-mob').textContent=warn.length?warn[0]:`${C.ex} · ${C.n} preguntas · ${m}`;
@@ -643,7 +789,7 @@ function parseBank(txt){
   if(!p.alt[p.clave])errs.push(`P${n}: la clave «${p.clave}» no es una alternativa.`);
   if(!Object.keys(p.alt).length)errs.push(`P${n}: no tiene alternativas.`);
   P.push(p)}
- if(!P.length)errs.push('No se encontraron preguntas. Revisa que sea un banco del generador (líneas «## 1», «@ …»).');
+ if(!P.length)errs.push('No se encontraron preguntas. El archivo debe ser un banco del generador (líneas «## 1», «@ …»).');
  return{cab,P,errs}}
 const fmtTxt=(s,dato)=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[(.+?)\]\]/g,dato?'<span class="dato">$1</span>':'$1');
 const temaDe=p=>T[p.codigo.split('.').slice(0,3).join('.')]||null;
@@ -662,7 +808,7 @@ function setup(){
  $('#p-chips').innerHTML=[`${PP.length} preguntas`,`${cc} casos clínicos`,imgs?`${imgs} con imagen`:'',B.origen||''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
  const ac={};PP.forEach(p=>{const a=temaDe(p)?.[1]||'Otro';ac[a]=(ac[a]||0)+1});
  const parts=Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([a,n])=>[a,Math.round(100*n/PP.length),ACOL[a]||'var(--mute)',n]);
- splitBar('#p-dist',parts);$('#p-distl').innerHTML=parts.map(p=>`<span><b style="background:${p[2]}"></b>${esc(p[0])} ${p[3]}</span>`).join('');
+ pie('#p-dist',parts.map(p=>[p[0],p[3],p[2]]),`<b>${PP.length}</b>preguntas`);
  $('#p-warn').innerHTML=B.errs.map(e=>`<div class="msg w">${esc(e)}</div>`).join('');
  let modo='Práctica';const spq=SPQ[ex]||72;
  const F={area:[],esp:[],niv:[],tipo:[],mod:[],img:'Todas',max:0};
@@ -676,12 +822,14 @@ function setup(){
   const todos={};base.forEach(i=>{todos[val[g](B.P[i])]=1});const keys=Object.keys(todos);show(w,keys.length>1);
   F[g]=F[g].filter(v=>keys.includes(v));
   $(el).innerHTML=keys.sort((a,b)=>(cnt[b]||0)-(cnt[a]||0)).map(v=>`<button type="button" class="chip" aria-pressed="${F[g].includes(v)}" data-v="${esc(v)}" ${!cnt[v]&&!F[g].includes(v)?'disabled style="opacity:.45"':''}>${esc(v)} <span class="mute">${cnt[v]||0}</span></button>`).join('');
-  $(el).onclick=e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const v=t.dataset.v;F[g]=F[g].includes(v)?F[g].filter(x=>x!==v):[...F[g],v];pintaF()}};
+  $(el).onclick=e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const v=t.dataset.v;F[g]=F[g].includes(v)?F[g].filter(x=>x!==v):[...F[g],v];pintaF()};
+  const disp=keys.filter(v=>cnt[v]),all=disp.length&&disp.every(v=>F[g].includes(v)),ab=$(`#pf-${g}-all`);
+  ab.textContent=all?'Quitar todo':'Seleccionar todo';ab.onclick=()=>{F[g]=all?[]:[...disp];pintaF()}};
  const pintaF=()=>{grupo('area','#pf-area','#pf-area-w');grupo('esp','#pf-esp','#pf-esp-w');grupo('niv','#pf-niv','#pf-niv-w');grupo('tipo','#pf-tipo','#pf-tipo-w');grupo('mod','#pf-mod','#pf-mod-w');
   const ci=base.filter(i=>B.P[i].imagen).length;show('#pf-img-w',ci>0&&ci<base.length);
   seg('#pf-img',['Todas','Con imagen','Sin imagen'],F.img,v=>{F.img=v;pintaF()});
   const n=filtrados().length,u=cuantas();$('#pf-max').max=n;$('#pf-max-t').textContent=`Entre 1 y ${n}.`;
-  $('#pf-n').innerHTML=n?`Vas a resolver <b>${u}</b> de ${base.length} preguntas${F.max>0&&F.max<n?` (elegidas al azar entre ${n})`:''}.`:'Ninguna pregunta cumple los filtros.';
+  $('#pf-n').innerHTML=n?`Se resolverán <b>${u}</b> de ${base.length} preguntas${F.max>0&&F.max<n?` (elegidas al azar entre ${n})`:''}.`:'Ninguna pregunta cumple los filtros.';
   $('#p-start').disabled=!n;limDef()};
  $('#pf-max').value='';$('#pf-max').oninput=e=>{F.max=Math.max(0,+e.target.value||0);pintaF()};
  $('#pf-clear').onclick=()=>{Object.assign(F,{area:[],esp:[],niv:[],tipo:[],mod:[],img:'Todas',max:0});$('#pf-max').value='';pintaF()};
@@ -699,7 +847,7 @@ function renderPract(){
  if(B&&!R){setup();return}
  show('#p-load',true);show('#p-setup',false);show('#p-play',false);
  const g=LS.get('bm-run');
- $('#p-resume').innerHTML=g?`<div class="card" style="border-color:var(--blue)"><h3>${g.R.fin?'Terminaste un banco':'Tienes un banco en curso'}</h3><p class="hint"><b>${esc(parseBank(g.txt).cab.titulo)}</b> · ${Object.keys(g.R.resp).length} de ${g.R.orden.length} respondidas.${g.R.fin?' Descarga tus resultados antes de cargar otro.':''}</p><div class="row"><button class="btn" id="p-cont">${g.R.fin?'Ver resultados':'Continuar'}</button><button class="btn sec" id="p-desc">Descartar</button></div></div>`:'';
+ $('#p-resume').innerHTML=g?`<div class="card" style="border-color:var(--blue)"><h3>${g.R.fin?'Banco terminado':'Banco en curso'}</h3><p class="hint"><b>${esc(parseBank(g.txt).cab.titulo)}</b> · ${Object.keys(g.R.resp).length} de ${g.R.orden.length} respondidas.${g.R.fin?' Conviene descargar los resultados antes de cargar otro.':''}</p><div class="row"><button class="btn" id="p-cont">${g.R.fin?'Ver resultados':'Continuar'}</button><button class="btn sec" id="p-desc">Descartar</button></div></div>`:'';
  if(g){$('#p-cont').onclick=()=>{B={...parseBank(g.txt),txt:g.txt};R=g.R;R.fin?location.hash='#resultados':jugar()};$('#p-desc').onclick=async()=>{if(await ask('¿Descartar el banco y sus respuestas?')){LS.del('bm-run');B=null;R=null;renderPract()}}}}
 function leerArchivos(files){const fs=[...files].sort((a,b)=>a.name.localeCompare(b.name));if(!fs.length)return;
  Promise.all(fs.map(f=>f.text())).then(ts=>{let txt=ts[0];
@@ -720,7 +868,7 @@ function acumular(){const now=performance.now(),dt=(now-tStart)/1000;tStart=now;
 document.addEventListener('visibilitychange',()=>{if(!R||R.fin||R.pausa||$('#p-play').classList.contains('hide'))return;if(document.hidden){acumular();clearInterval(tick)}else arrancar()});
 function estado(k){const r=R.resp[k];if(!r)return'';if(R.modo==='Examen'&&!R.fin)return'r';return r===B.P[k].clave?'g':'x'}
 function solHTML(p,resp){const okr=resp===p.clave,t=temaDe(p);
- return`<div class="sol"><div class="verd ${okr?'si':'no'}"><svg class="i"><use href="#i-${okr?'chk':'x'}"/></svg>${resp?(okr?'Correcto':`Incorrecto · marcaste ${esc(resp)}`):'Sin responder'} · la respuesta es ${esc(p.clave)}</div>
+ return`<div class="sol"><div class="verd ${okr?'si':'no'}"><svg class="i"><use href="#i-${okr?'chk':'x'}"/></svg>${resp?(okr?'Correcto':`Incorrecto · elegida ${esc(resp)}`):'Sin responder'} · clave ${esc(p.clave)}</div>
   <h4>Explicación</h4><p style="margin:0">${fmtTxt(p.exp,true)}</p><h4>Concepto clave</h4><p style="margin:0">${fmtTxt(p.conc)}</p><h4>Análisis de alternativas</h4>`+
   Object.keys(p.alt).map(L=>{const a=p.an[L]||{ok:false,t:'',e:''};return`<p class="an"><b>${L})</b> ${a.ok?'<span class="okt">Correcta.</span>':'<span class="bt">Incorrecta.</span>'} ${fmtTxt(a.t.replace(/\.$/,''))}.${a.e?` <span class="er">Error común: ${fmtTxt(a.e)}.</span>`:''}</p>`}).join('')+
   `<h4>Fuente</h4><p style="margin:0;font-size:15px">${fmtTxt(p.fuente)}</p><p class="meta">${t?esc(`${t[1]} › ${t[2]} › ${t[3]}`)+(S[p.codigo]?' › '+esc(S[p.codigo]):''):''} (${esc(p.codigo)}) · ${esc(p.tipo)} · ${esc(p.nivel)} · ${esc(p.modalidad)}</p></div>`}
@@ -740,7 +888,8 @@ function pintar(){const k=R.orden[R.idx],p=B.P[k],resp=R.resp[k];
   return`<div class="altw"><button type="button" class="alt ${c}" data-l="${L}" aria-pressed="${L===resp}" ${ver?'disabled':''}><span class="l">${L}</span><span>${fmtTxt(a)}</span></button>${ver?'':`<button type="button" class="tb" data-t="${L}" aria-pressed="${tc.includes(L)}" aria-label="Tachar ${L}" title="Tachar ${L}"><span style="text-decoration:line-through;font-weight:700;font-size:16px">${L}</span></button>`}</div>`}).join('')+'</div>';
  if(ver)h+=solHTML(p,resp);
  h+=`<div class="nav"><button class="btn sec" id="q-prev" ${R.idx?'':'disabled'}>Anterior</button><button class="btn" id="q-next">${R.idx<R.orden.length-1?'Siguiente':(R.fin?'Ver resultados':'Terminar')}</button></div>`;
- $('#p-q').innerHTML=h;
+ const nq=pintar.li!==R.idx,na=!nq&&pintar.lr!==resp;pintar.li=R.idx;pintar.lr=resp;$('#p-q').innerHTML=h;
+ const qq=$('#p-q');qq.classList.remove('qin','ans');if(nq||na){void qq.offsetWidth;qq.classList.add(nq?'qin':'ans')}
  $('#p-bub').innerHTML=R.orden.map((kk,i)=>`<button type="button" data-i="${i}" class="${estado(kk)} ${i===R.idx?'cur':''} ${R.marca[kk]?'m':''}" aria-label="Pregunta ${i+1}">${i+1}</button>`).join('')}
 $('#p-q').onclick=e=>{const k=R.orden[R.idx];
  if(e.target.closest('#q-cont')){$('#p-pause').click();return}
@@ -754,7 +903,7 @@ $('#p-pause').onclick=()=>{if(R.fin)return;if(!R.pausa){acumular();clearInterval
 $('#p-fin').onclick=()=>R.fin?(location.hash='#resultados'):terminar();
 document.addEventListener('keydown',e=>{if(location.hash!=='#practicar'||!R||R.pausa||$('#p-play').classList.contains('hide')||e.target.matches('input,textarea,select')||$('#dlg').open)return;
  if(e.key==='ArrowRight')ir(R.idx+1);else if(e.key==='ArrowLeft')ir(R.idx-1);else if(e.key==='m'||e.key==='M'){const b=document.querySelector('.conf [data-act=mark]');if(b&&!b.disabled)b.click()}else{const L=e.key.toUpperCase();const b=document.querySelector(`.alt[data-l="${L}"]`);if(b&&!b.disabled)b.click()}});
-async function terminar(auto){if(!auto){const sr=R.orden.filter(k=>!R.resp[k]).length;if(!await ask(sr?`Te faltan ${sr} preguntas sin responder. ¿Terminar de todos modos?`:'¿Terminar y ver tus resultados?'))return}
+async function terminar(auto){if(!auto){const sr=R.orden.filter(k=>!R.resp[k]).length;if(!await ask(sr?`Quedan ${sr} preguntas sin responder. ¿Terminar de todos modos?`:'¿Terminar y ver los resultados?'))return}
  acumular();clearInterval(tick);R.fin=true;R.revision=false;save();location.hash='#resultados'}
 
 /* ======================= RESULTADOS ======================= */
@@ -764,18 +913,31 @@ function calc(){const ks=R.orden,P=B.P;const ok=ks.filter(k=>R.resp[k]===P[k].cl
 const pc=(a,b)=>b?Math.round(100*a/b):0;
 const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
 function bars(el,g){$(el).innerHTML=g.map(([k,v])=>{const p=pc(v.ok,v.n);return`<div class="b"><span>${esc(k)}</span><span class="t"><i class="${p<70?'lo':p>=META?'hi':''}" style="width:${Math.max(p,2)}%"></i></span><span class="v">${v.ok}/${v.n} · ${p} %</span></div>`}).join('')}
+function pie(el,parts,centro,acierto){const tot=parts.reduce((a,p)=>a+p[1],0)||1;let acc=0;
+ const st=parts.filter(p=>p[1]>0).map(p=>{const a=acc;acc+=100*p[1]/tot;return`${p[2]} ${a.toFixed(2)}% ${acc.toFixed(2)}%`}).join(',')||'var(--line) 0 100%';
+ $(el).innerHTML=`<div class="pie" style="background:conic-gradient(${st})" role="img" aria-label="${esc(parts.map(p=>p[0]+' '+p[1]).join(', '))}"><div><span>${centro}</span></div></div><div class="plg">${parts.map(p=>{let v=`${p[1]} · ${pc(p[1],tot)} %`;
+  if(acierto){const q=pc(p[3].ok,p[3].n);v=`${p[1]} preg. · <span class="${q<70?'lo':q>=META?'hi':''}">${q} % acierto</span>`}
+  return`<div><i style="background:${p[2]}"></i><span>${esc(p[0])}</span><span class="v">${v}</span></div>`}).join('')}</div>`}
+function contar(el,v,suf){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=v+suf;return}const t0=performance.now(),d=1300;
+ const f=t=>{const x=Math.min(1,(t-t0)/d),e=1-Math.pow(1-x,3);el.textContent=Math.round(v*e)+suf;if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function renderRes(){
  if(!R||!B||!R.fin){show('#r-empty',true);show('#r-body',false);return}
  show('#r-empty',false);show('#r-body',true);
  const c=calc(),n=c.ks.length,p=pc(c.ok.length,n),meta=p>=META;
  $('#r-ring').style.setProperty('--p',p);$('#r-ring').style.setProperty('--rc',meta?'#7fd38a':p>=70?'#8fb2ff':'#ff8f8f');
- $('#r-pct').textContent=p+' %';$('#r-tit').textContent=B.cab.titulo;
+ contar($('#r-pct'),p,' %');$('#r-tit').textContent=B.cab.titulo;
  $('#r-sub').textContent=`${B.cab.examen||''} · modo ${R.modo.toLowerCase()}${R.etq?' · '+R.etq:''} · ${R.fecha}`;prep();
  const nt=nota(c);$('#r-nota').className='badge '+(nt.ok?'si':'no');$('#r-nota').textContent=`${nt.lab}: ${nt.txt} · ${nt.ok?nt.si:nt.no}`;$('#r-notad').textContent=nt.det;
- $('#r-meta').className='badge '+(meta?'si':'no');$('#r-meta').textContent=meta?`Meta de ${META} % alcanzada`:`Meta ${META} %: te faltaron ${Math.max(0,Math.ceil(META*n/100)-c.ok.length)} preguntas`;
+ $('#r-meta').className='badge '+(meta?'si':'no');$('#r-meta').textContent=meta?`Meta de ${META} % alcanzada`:`Meta ${META} %: faltaron ${Math.max(0,Math.ceil(META*n/100)-c.ok.length)} preguntas`;
  $('#r-kpi').innerHTML=[['Correctas',`${c.ok.length}/${n}`],['Incorrectas',c.mal.length],['Sin responder',c.sr.length],['Marcadas',c.ks.filter(k=>R.marca[k]).length],['Tiempo',fmtL(R.total)],['Por pregunta',fmtL(R.total/Math.max(1,n))]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
- const cs=confStats(c);$('#r-conf').innerHTML=[['Seguras y correctas',cs.SC,''],['Dudosas y correctas',cs.DC,'l','acertaste con duda: refuerza'],['Seguras e incorrectas',cs.SI,'w','concepto mal aprendido'],['Dudosas e incorrectas',cs.DI,'','no lo dominabas']].map(([a,n,cl,t])=>`<div class="${cl}"><span>${a}</span><b>${n}</b>${t?`<span>${t}</span>`:''}</div>`).join('');
- bars('#r-area',c.area);bars('#r-niv',[...c.niv,...c.tipo,...c.mod]);bars('#r-esp',c.esp);
+ const cs=confStats(c);$('#r-conf').innerHTML=[['Seguras y correctas',cs.SC,''],['Dudosas y correctas',cs.DC,'l','acierto con duda: reforzar'],['Seguras e incorrectas',cs.SI,'w','concepto mal aprendido'],['Dudosas e incorrectas',cs.DI,'','concepto no dominado']].map(([a,n,cl,t])=>`<div class="${cl}"><span>${a}</span><b>${n}</b>${t?`<span>${t}</span>`:''}</div>`).join('');
+ bars('#r-area',c.area);bars('#r-esp',c.esp);
+ pie('#r-pres',[['Correctas',c.ok.length,'var(--ok)'],['Incorrectas',c.mal.length,'var(--bad)'],['Sin responder',c.sr.length,'var(--mute)']],`<b>${n}</b>preguntas`);
+ const seg=c.ks.filter(k=>R.resp[k]&&R.conf[k]!=='D').length,dud=c.ks.filter(k=>R.resp[k]&&R.conf[k]==='D').length;
+ pie('#r-pseg',[['Seguras',seg,'var(--blue)'],['Dudosas',dud,'var(--warn)']],`<b>${seg+dud}</b>respondidas`);
+ const PAL=['var(--a1)','var(--a2)','var(--a3)','var(--a4)','var(--a5)','var(--a6)','var(--mute)'],ord=['Básico','Intermedio','Avanzado'];
+ const pg=(el,g)=>pie(el,g.map(([k,v],i)=>[k,v.n,PAL[i%PAL.length],v]),`<b>${n}</b>preguntas`,true);
+ pie('#r-parea',c.area.map(([k,v],i)=>[k,v.n,ACOL[k]||PAL[i%PAL.length],v]),`<b>${n}</b>preguntas`,true);pg('#r-pniv',[...c.niv].sort((a,b)=>{const f=x=>{const i=ord.indexOf(x);return i<0?9:i};return f(a[0])-f(b[0])}));pg('#r-ptipo',c.tipo);pg('#r-pmod',c.mod);
  bars('#r-tema',[...c.tema].sort((a,b)=>pc(a[1].ok,a[1].n)-pc(b[1].ok,b[1].n)));
  const falla=[...c.mal,...c.sr].sort((a,b)=>R.orden.indexOf(a)-R.orden.indexOf(b));$('#r-nf').textContent=`(${falla.length})`;
  $('#r-fall').textContent='Subtemas fallados: '+(uniq(falla.map(k=>B.P[k].codigo)).join(', ')||'ninguno');
@@ -815,7 +977,7 @@ function lista(){const ks=selKs(SEL1);
   const est=r?(ok?'<span class="tag ok">Correcta</span>':'<span class="tag no">Incorrecta</span>'):'<span class="tag s">Sin responder</span>';
   const seg=r?(R.conf[k]==='D'?'<span class="tag d">Dudosa</span>':'<span class="tag s">Segura</span>'):'';
   const mar=R.marca[k]?'<span class="tag m">Marcada</span>':'<span class="tag s">No marcada</span>';
-  const alts=Object.entries(P.alt).map(([L,a])=>{const c=L===P.clave?'ok':L===r?'no':'';const yo=L===r?(ok?'Tu respuesta · correcta':'Tu respuesta'):(L===P.clave?'Correcta':'');
+  const alts=Object.entries(P.alt).map(([L,a])=>{const c=L===P.clave?'ok':L===r?'no':'';const yo=L===r?(ok?'Respuesta elegida · correcta':'Respuesta elegida'):(L===P.clave?'Correcta':'');
    return`<div class="alt ro ${c}"><span class="l">${L}</span><span>${fmtTxt(a)}</span>${yo?`<span class="yo">${yo}</span>`:''}</div>`}).join('');
   return`<div class="rq"><div class="rqh"><span class="nn ${ok?'ok':r?'':'s'}">${R.orden.indexOf(k)+1}</span><div style="flex:1"><b>${esc(t?t[3]:P.codigo)}</b>${S[P.codigo]?' › '+esc(S[P.codigo]):''} <span class="cod">${esc(P.codigo)}</span><br><span class="mute">${esc(P.tipo)} · ${esc(P.nivel)} · ${esc(P.modalidad)} · ${fmtL(R.tiempo[k]||0)}</span><div class="tags">${est}${seg}${mar}</div></div></div>
    <details class="rqb" open><summary>Pregunta y alternativas</summary>${cuerpoHTML(P,k)}<div class="alts">${alts}</div></details>
@@ -829,7 +991,7 @@ $('#r-mb').onclick=()=>{const ks=selKs(SEL2);if(!ks.length){$('#r-mbm2').textCon
  const nom=($('#r-mbn').value.trim()||mbNom()).replace(/[\r\n]+/g,' ');const alts=Object.keys(B.P[ks[0]].alt).length;
  const md=`# ${nom}\nExamen: ${B.cab.examen||'—'} | Producto: Banco temático | Modo: Repaso (${SEL2.pre.toLowerCase()}) | Preguntas: ${ks.length} | Alternativas: ${alts} | Fecha: ${hoy()}\n\n`+ks.map((k,i)=>serial(B.P[k],i+1)).join('\n');
  descargar(nom.replace(/[^\p{L}\p{N} _.-]/gu,'').trim().replace(/\s+/g,'_')+'.md',md,$('#r-mbm2'))};
-async function again(ks,etq){if(!ks.length)return;if(!await ask(`Vas a resolver de nuevo ${ks.length} preguntas. Los resultados actuales se reemplazan: ¿ya descargaste tu .txt?`))return;
+async function again(ks,etq){if(!ks.length)return;if(!await ask(`Se resolverán de nuevo ${ks.length} preguntas y se reemplazarán los resultados actuales. ¿Continuar? Conviene descargar antes el .txt.`))return;
  B.sub=ks;B.subN=`${etq} (${ks.length})`;R=null;location.hash='#practicar';setup()}
 $('#r-again').onclick=()=>again(selKs(SEL1),SEL1.pre==='Personalizada'?'Selección personalizada':SEL1.pre==='Todo el banco'?'Todo el banco otra vez':'Solo '+SEL1.pre.toLowerCase());
 function tab(t){document.querySelectorAll('#r-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.classList.toggle('hide',p.dataset.p!==t))}
@@ -844,11 +1006,11 @@ function txtRes(){const c=calc(),n=c.ks.length,L=[],sep='-'.repeat(60);
  tb('POR ÁREA',c.area);tb('POR ESPECIALIDAD',c.esp);tb('POR TEMA',c.tema);tb('POR NIVEL',c.niv);tb('POR TIPO',c.tipo);tb('POR MODALIDAD',c.mod);
  L.push('',sep,'PREGUNTAS FALLADAS Y SIN RESPONDER');
  [...c.mal,...c.sr].sort((a,b)=>R.orden.indexOf(a)-R.orden.indexOf(b)).forEach(k=>{const p=B.P[k],t=temaDe(p);
-  L.push(`P${R.orden.indexOf(k)+1} · ${p.codigo} · ${t?`${t[2]} › ${t[3]}`:''}${S[p.codigo]?' › '+S[p.codigo]:''} · ${R.resp[k]?`marcaste ${R.resp[k]} (${R.conf[k]==='D'?'dudosa':'segura'})`:'sin responder'}, clave ${p.clave} · ${p.nivel}`)});
+  L.push(`P${R.orden.indexOf(k)+1} · ${p.codigo} · ${t?`${t[2]} › ${t[3]}`:''}${S[p.codigo]?' › '+S[p.codigo]:''} · ${R.resp[k]?`elegida ${R.resp[k]} (${R.conf[k]==='D'?'dudosa':'segura'})`:'sin responder'}, clave ${p.clave} · ${p.nivel}`)});
  if(!c.mal.length&&!c.sr.length)L.push('Ninguna.');
- L.push('',sep,'REGISTRO POR PREGUNTA','N.º  Código      Clave  Tu resp.  Seguridad  Resultado   Tiempo');
+ L.push('',sep,'REGISTRO POR PREGUNTA','N.º  Código      Clave  Elegida    Seguridad  Resultado   Tiempo');
  c.ks.forEach((k,i)=>{const p=B.P[k],r=R.resp[k];L.push(`${String(i+1).padEnd(4)} ${p.codigo.padEnd(11)} ${p.clave.padEnd(6)} ${(r||'—').padEnd(9)} ${(r?(R.conf[k]==='D'?'Dudosa':'Segura'):'—').padEnd(10)} ${(r?(r===p.clave?'Correcta':'Incorrecta'):'Sin resp.').padEnd(11)} ${fmtL(R.tiempo[k]||0)}`)});
- L.push('',sep,'PARA LA PLANTILLA (copia la línea que necesites)',$('#r-fall').textContent,$('#r-eval').textContent,'');
+ L.push('',sep,'PARA LA PLANTILLA (líneas listas para copiar)',$('#r-fall').textContent,$('#r-eval').textContent,'');
  return L.join('\n')}
 $('#r-cp').onclick=()=>copy(txtRes(),$('#r-m'));
 document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copy($('#'+b.dataset.cp).textContent,$('#r-m')));
@@ -868,7 +1030,7 @@ const ZS=[0.9,1,1.1,1.2,1.35];let zi=LS.get('bm-z')??1;const zap=()=>{document.d
 $('#z-m').onclick=()=>{zi=Math.max(0,zi-1);zap()};$('#z-p').onclick=()=>{zi=Math.min(ZS.length-1,zi+1);zap()};
 const TH=[['Claro','i-sun','light'],['Oscuro','i-moon','dark']];
 let ti=LS.get('bm-th2');if(ti!==0&&ti!==1){const o=LS.get('bm-th');ti=o===1?0:o===2?1:(matchMedia('(prefers-color-scheme: dark)').matches?1:0)}
-const tap=()=>{document.documentElement.setAttribute('data-theme',TH[ti][2]);$('#th').innerHTML=`<svg class="i"><use href="#${TH[ti][1]}"/></svg><span>${TH[ti][0]}</span>`;$('#th').setAttribute('aria-label','Modo '+TH[ti][0].toLowerCase()+'. Tocar para cambiar a modo '+TH[1-ti][0].toLowerCase());LS.set('bm-th2',ti)};tap();
+const tap=()=>{document.documentElement.setAttribute('data-theme',TH[ti][2]);document.querySelector('meta[name=theme-color]')?.setAttribute('content',ti?'#000000':'#0f2a5c');$('#th').innerHTML=`<svg class="i"><use href="#${TH[ti][1]}"/></svg><span>${TH[ti][0]}</span>`;$('#th').setAttribute('aria-label','Modo '+TH[ti][0].toLowerCase()+'. Tocar para cambiar a modo '+TH[1-ti][0].toLowerCase());LS.set('bm-th2',ti)};tap();
 $('#th').onclick=()=>{ti=1-ti;tap()};
 
 /* ======================= INICIO ======================= */
