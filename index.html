@@ -614,7 +614,7 @@ dialog.lb .btn{background:#fff;color:#000;border-color:#fff}
     <span class="lab">Qué evalúa la pregunta final (foco)</span><p class="desc">Lo que evalúa la pregunta final.</p><div class="seg" id="c-foco"></div><p class="seld" id="d-foco"></p>
     <div class="pc hide" id="c-focop" style="margin-top:8px"></div><div class="sum" id="c-focop-s"></div>
     <div class="g2">
-     <div><span class="lab">Preguntas con imagen</span><p class="desc">Imagen real (ECG, radiografía, TC o lesión) de una fuente confiable, que el visor muestra en la pregunta.</p><div class="seg" id="c-img"></div><p class="seld" id="d-img"></p><div id="c-imgp" class="hide" style="margin-top:8px"><input type="number" id="c-imgx" min="0" max="50" placeholder="% de preguntas con imagen"><p class="lim">Entre 0 y 50 %.</p></div></div>
+     <div><span class="lab">Preguntas con imagen</span><p class="desc">Imagen real (ECG, radiografía, TC o lesión) de una fuente confiable, que el visor muestra en la pregunta.</p><div class="seg" id="c-img"></div><p class="seld" id="d-img"></p><div id="c-imgp" class="hide" style="margin-top:8px"><input type="number" id="c-imgx" min="0" max="50" placeholder="% de preguntas con imagen"><p class="lim">Entre 0 y 50 %.</p></div><div id="c-isw"><span class="lab">Imágenes desde</span><div class="seg" id="c-isrc"></div><p class="seld" id="d-isrc"></p></div></div>
      <div><span class="lab">Extensión de los casos</span><p class="desc">Palabras por enunciado de caso clínico.</p><div class="seg" id="c-ext"></div><p class="seld" id="d-ext"></p><div class="pc hide" id="c-extp" style="margin-top:8px"><div><label for="c-ext0">Mínimo (palabras)</label><input type="number" id="c-ext0" min="20" max="110"></div><div><label for="c-ext1">Máximo (palabras)</label><input type="number" id="c-ext1" min="20" max="110"></div><p class="lim" style="grid-column:1/-1">Entre 20 y 110 palabras; el mínimo debe ser menor que el máximo.</p></div></div>
      <div id="w-ctx"><span class="lab">Contexto peruano</span><p class="desc">Presencia de procedencias, enfermedades y situaciones del Perú.</p><div class="seg" id="c-ctx"></div><p class="seld" id="d-ctx"></p><input type="text" id="c-ctxt" maxlength="150" class="hide" style="margin-top:8px" placeholder="Ej.: más casos de altura y de la selva"></div>
      <div><span class="lab">Verificación MBE</span><p class="desc">Grado de verificación en guías y fuentes vigentes.</p><div class="seg" id="c-mbe"></div><p class="seld" id="d-mbe"></p><input type="text" id="c-mbet" maxlength="150" class="hide" style="margin-top:8px" placeholder="Ej.: verificar normativa MINSA y todas las dosis"></div>
@@ -909,7 +909,7 @@ addEventListener('hashchange',ruta);
 
 /* ======================= CONFIGURAR ======================= */
 let C;
-function cfgDefault(ex){const d=DEF[ex];return{pk:{modo:'Buscar',areas:[],esps:[],xp:{}},ex,nom:`Simulacro ${ex} N.º 1`,nomAuto:true,prod:'Simulacro',n:d.n,alts:d.alts,modo:'Oficial',areas:[],esps:[],sel:[],fall:'',evit:'',tipo:d.tipo,img:d.img,nivp:'Por defecto',niv:[...d.niv],mod:'Estilo real',modp:[60,10,10,10,5,3,2],foco:'Estilo real',focop:[...d.foco],ext:'Real',ctx:'Normal',ctxT:'',mbe:'Datos sensibles',mbeT:'',ord:d.ord,ordT:'',prof:'Intermedio',profR:[40,80],ext2:[50,90],imgC:false,sal:'.md',ind:''}}
+function cfgDefault(ex){const d=DEF[ex];return{pk:{modo:'Buscar',areas:[],esps:[],xp:{}},ex,nom:`Simulacro ${ex} N.º 1`,nomAuto:true,prod:'Simulacro',n:d.n,alts:d.alts,modo:'Oficial',areas:[],esps:[],sel:[],fall:'',evit:'',tipo:d.tipo,img:d.img,nivp:'Por defecto',niv:[...d.niv],mod:'Estilo real',modp:[60,10,10,10,5,3,2],foco:'Estilo real',focop:[...d.foco],ext:'Real',ctx:'Normal',ctxT:'',mbe:'Datos sensibles',mbeT:'',ord:d.ord,ordT:'',prof:'Intermedio',profR:[40,80],ext2:[50,90],imgC:false,isrc:'Fuentes confiables',sal:'.md',ind:''}}
 const codigos=txt=>(String(txt).match(/\d+\.\d+\.\d+(?:\.\d+)?/g)||[]).filter((x,i,a)=>a.indexOf(x)===i);
 const nombre=c=>T[c]?T[c][3]:S[c]?S[c]:'';
 function autoNom(){if(!C.nomAuto)return;const base=C.modo==='Repaso de errores'?'Repaso de errores':C.prod==='Simulacro'?'Simulacro':'Banco';
@@ -957,6 +957,7 @@ function buildCfg(){
  pcInputs('#c-focop',FOCO,C.focop,()=>{sumMsg('#c-focop-s',C.focop);out()});sumMsg('#c-focop-s',C.focop);
  const imgs=[...new Set([0,d.img,10,20])].sort((a,b)=>a-b);
  seg('#c-img',[...imgs,'Personalizado'],C.imgC?'Personalizado':C.img,v=>{C.imgC=v==='Personalizado';if(!C.imgC)C.img=+v;$('#c-imgx').value=C.img;refresh()},v=>v==='Personalizado'?v:v+' %'+(v===d.img&&v?' (real)':''));
+ seg('#c-isrc',['Fuentes confiables','Atlas o libro adjunto'],C.isrc||'Fuentes confiables',v=>{C.isrc=v;refresh()});
  $('#c-imgx').value=C.img;$('#c-imgx').oninput=e=>{C.img=Math.max(0,Math.min(50,+e.target.value||0));refresh()};
  seg('#c-ext',['Real','Extendida','Personalizada'],C.ext,v=>{C.ext=v;refresh()},v=>v==='Real'?`Real ${d.ext}`:v==='Extendida'?'Extendida 40-110':v);
  $('#c-ext0').value=C.ext2[0];$('#c-ext1').value=C.ext2[1];$('#c-extp').oninput=()=>{C.ext2=[+$('#c-ext0').value||0,+$('#c-ext1').value||0];refresh()};
@@ -984,6 +985,7 @@ function refresh(){
  show('#c-modp',C.mod==='Personalizada');show('#c-modp-s',C.mod==='Personalizada');
  $('#c-mod-txt').textContent=C.mod==='Estilo real'?`Como el ${C.ex} real: ${d.mod}.`:C.mod==='Entrenamiento'?'Mayor variedad: 60 % mejor respuesta o siguiente paso · 20 % afirmación o negativa · 15 % cálculo o combinación · 5 % asociación o secuencia.':'Porcentaje definido para cada modalidad.';
  $('#d-foco').textContent=C.foco==='Estilo real'?`Como el ${C.ex} real: `+FOCO.map((f,i)=>`${f} ${d.foco[i]} %`).join(' · ')+'.':'Porcentaje definido para cada foco.';
+ show('#c-isw',C.img>0);$('#d-isrc').textContent=C.isrc==='Atlas o libro adjunto'?'Adjunta en el chat el PDF del atlas o libro junto con la plantilla; las imágenes se recortan de ahí y quedan dentro del banco.':'Artículos revisados por pares de acceso abierto, organismos oficiales de salud y bibliotecas docentes revisadas por especialistas.';
  $('#d-img').textContent=C.img?`Unas ${Math.round(C.n*C.img/100)} de ${C.n} preguntas con imagen.`:'Sin preguntas con imagen.';
  $('#d-ext').textContent={Real:`Largo del examen real: ${d.ext} palabras.`,Extendida:'Casos más largos y ricos en datos: 40-110 palabras.',Personalizada:`Rango definido: ${C.ext2[0]}-${C.ext2[1]} palabras.`}[C.ext];
  $('#d-ctx').textContent={Normal:'Contexto peruano cuando aporta al caso.',Alto:'Mayor presencia de altura, selva y enfermedades regionales.',Bajo:'Casos neutros, con poco contexto regional.',Personalizado:'Contexto descrito en el campo inferior.'}[C.ctx];
@@ -1039,7 +1041,7 @@ function out(){const d=DEF[C.ex],L=[],sim=C.prod==='Simulacro',m=C.modo;$('#c-re
  `Subtemas fallados: ${fallC.length?fallC.join(', '):'Ninguno'}`,`Subtemas a evitar: ${evitC.length?evitC.join(', '):'Ninguno'}`,'',
  '3. TIPO, NIVEL, MODALIDAD Y FOCO',`Tipo (caso clínico / directa): ${C.tipo}-${100-C.tipo}`,`Nivel (básico / intermedio / avanzado): ${C.niv.join('-')}`,
  `Modalidad: ${C.mod==='Personalizada'?'Personalizada: '+MODP.map((x,i)=>`${x} ${C.modp[i]} %`).join(', '):C.mod}`,
- `Preguntas con imagen: ${C.img} %`,`Foco de la pregunta final: ${C.foco==='Personalizado'?'Personalizado: '+FOCO.map((x,i)=>`${x} ${C.focop[i]} %`).join(', '):'Estilo real'}`,'',
+ `Preguntas con imagen: ${C.img} %`,...(C.img>0?[`Imágenes desde: ${C.isrc==='Atlas o libro adjunto'?'Atlas o libro adjunto (el PDF que va en este chat)':'Fuentes confiables'}`]:[]),`Foco de la pregunta final: ${C.foco==='Personalizado'?'Personalizado: '+FOCO.map((x,i)=>`${x} ${C.focop[i]} %`).join(', '):'Estilo real'}`,'',
  '4. CONTENIDO Y VERIFICACIÓN',`Extensión de los casos: ${C.ext==='Real'?'Real '+d.ext+' palabras':C.ext==='Extendida'?'Extendida 40-110 palabras':`Personalizada ${C.ext2[0]}-${C.ext2[1]} palabras`}`);
  const pz=(v,t)=>/^Personalizad/.test(v)?`${v}: ${t.trim()||'(sin describir)'}`:v;
  if(d.ctx)L.push(`Contexto peruano: ${pz(C.ctx,C.ctxT)}`);
@@ -1058,7 +1060,7 @@ function out(){const d=DEF[C.ex],L=[],sim=C.prod==='Simulacro',m=C.modo;$('#c-re
  [[C.ctx,C.ctxT,'el contexto personalizado',d.ctx],[C.mbe,C.mbeT,'la verificación personalizada',true],[sim?C.ord:'',C.ordT,'el orden personalizado',true]].forEach(([v,t,n,on])=>{if(on&&/^Personalizad/.test(v)&&!t.trim())warn.push(`Falta describir ${n}.`)});
  $('#c-fall-s').textContent=m==='Repaso de errores'?`${fallC.length} subtemas reconocidos`:'';$('#c-evit-s').textContent=evitC.length?`${evitC.length} subtemas reconocidos`:'';
  const cont=m==='Temas específicos'?`${sel.length} tema(s) o subtema(s)`:m==='Repaso de errores'?`${fallC.length} subtemas fallados`:(esps.length?esps.join(', '):areas.length?areas.join(', '):'Todas las áreas');
- const rows=[['Examen',C.ex],['Banco',C.prod],['Modo',m],['Contenido',cont],['Preguntas',`${C.n} · ${C.alts} alternativas`],['Con imagen',C.img+' %'],['Casos / directas',`${C.tipo} / ${100-C.tipo} %`],['Dificultad',C.niv.join(' · ')+' %'],['Salida',C.sal]];
+ const rows=[['Examen',C.ex],['Banco',C.prod],['Modo',m],['Contenido',cont],['Preguntas',`${C.n} · ${C.alts} alternativas`],['Con imagen',C.img+' %'+(C.img>0&&C.isrc==='Atlas o libro adjunto'?' · atlas':'')],['Casos / directas',`${C.tipo} / ${100-C.tipo} %`],['Dificultad',C.niv.join(' · ')+' %'],['Salida',C.sal]];
  {const ai=EXI[C.ex],byE=esps.length,acc={};
   if(usaAreas)SIL.temas.forEach(t=>{if(areas.length&&!areas.includes(t[1]))return;if(byE&&!esps.includes(t[2]))return;const k=byE?t[2]:t[1];acc[k]=(acc[k]||0)+t[5][ai]});
   const tot=Object.values(acc).reduce((a,b)=>a+b,0),PL=['var(--a1)','var(--a2)','var(--a3)','var(--a4)','var(--a5)','var(--a6)'];

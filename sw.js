@@ -1,5 +1,5 @@
 // Banco Médico · service worker: guarda la app para usarla sin internet.
-const CACHE = 'banco-medico-v20';
+const CACHE = 'banco-medico-v21';
 const IMG = 'banco-medico-imagenes';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
