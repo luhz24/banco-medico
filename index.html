@@ -567,6 +567,7 @@ dialog.lb .btn{background:#fff;color:#000;border-color:#fff}
 
 <!-- ======================= CONFIGURAR ======================= -->
 <section id="v-configurar" class="hide">
+ <div class="sechead"><span class="ngl">Banco</span><h2>Configurar</h2></div>
  <div class="cfg">
   <div>
    <div class="card">
@@ -644,6 +645,7 @@ dialog.lb .btn{background:#fff;color:#000;border-color:#fff}
 
 <!-- ======================= CONVERTIR ======================= -->
 <section id="v-convertir" class="hide">
+ <div class="sechead"><span class="ngl">Banco</span><h2>Convertir PDF</h2></div>
  <div class="cfg">
   <div>
    <div class="card"><h3><span class="step">1</span>Examen</h3><p class="hint">Examen oficial en PDF que se convertirá en un banco para Practicar.</p><div class="ex" id="v-ex"></div></div>
@@ -664,13 +666,11 @@ dialog.lb .btn{background:#fff;color:#000;border-color:#fff}
    <details class="card adv" id="v-adv"><summary><span class="step">6</span>Indicaciones adicionales</summary>
     <p class="hint" style="margin-top:6px">Se añaden tal cual al final de la plantilla.</p><textarea id="v-ind" placeholder="Opcional: «la clave definitiva anuló la 45», «en el solucionario usa guías españolas»"></textarea></details>
   </div>
-  <div class="side"><div class="card"><h3>Plantilla del conversor</h3>
+  <div class="side"><div class="card"><h3>Plantilla</h3>
    <div class="resumen" id="v-sum"></div>
    <div id="v-warn"></div>
    <button class="btn big" id="v-copy" style="width:100%"><svg class="i"><use href="#i-copy"/></svg><span>Copiar plantilla</span></button>
    <p class="mute" id="v-copym" style="margin:8px 0 0" aria-live="polite"></p>
-   <span class="lab">Cómo usarla</span>
-   <ol class="steps"><li>En Claude, abre un chat nuevo en el proyecto <b>Conversor</b>.</li><li>Adjunta los PDF de la lista.</li><li>Pega la plantilla y envía.</li><li>Descarga los .md y súbelos <b>juntos</b> en <a href="#practicar">Practicar</a>.</li></ol>
    <details style="margin-top:8px"><summary class="mute" style="cursor:pointer">Ver el texto completo</summary><pre class="out" id="v-out"></pre></details>
    <button class="btn sec" id="v-reset" style="width:100%;margin-top:12px">Restablecer valores</button>
   </div></div>
@@ -680,10 +680,11 @@ dialog.lb .btn{background:#fff;color:#000;border-color:#fff}
 
 <!-- ======================= PRACTICAR ======================= -->
 <section id="v-practicar" class="hide">
+ <div class="sechead"><span class="ngl">Banco</span><h2>Practicar</h2></div>
  <div id="p-load">
   <div id="p-resume"></div>
   <div class="card">
-   <h2>Cargar banco</h2>
+   <h3>Cargar banco</h3>
    <p class="hint">Archivo .md del generador o del conversor; admite varios a la vez (Parte A y Parte B, o todos los archivos de un examen convertido).</p>
    <div class="drop" id="p-drop"><div class="ic"><svg class="i"><use href="#i-up"/></svg></div>
     <p style="margin:0 0 12px;font-size:17px"><b>Arrastrar aquí el banco</b><br><span class="mute">o</span></p>
@@ -742,6 +743,7 @@ dialog.lb .btn{background:#fff;color:#000;border-color:#fff}
 
 <!-- ======================= RESULTADOS ======================= -->
 <section id="v-resultados" class="hide">
+ <div class="sechead"><span class="ngl">Banco</span><h2>Resultados</h2></div>
  <div class="card empty hide" id="r-empty"><div class="ic"><svg class="i" style="width:30px;height:30px"><use href="#i-res"/></svg></div><h2>Aún no hay resultados</h2><p class="hint">El análisis aparece al terminar un banco en Practicar.</p><a class="btn" href="#practicar">Ir a Practicar</a></div>
  <div id="r-body" class="hide">
   <div class="hero">
